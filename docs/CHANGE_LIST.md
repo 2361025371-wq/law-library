@@ -19,7 +19,7 @@
 | `docs/PERSONAL_INFO_PROTECTION_REPORT.md` | 脱敏核查报告（公开版） | 新增：范围/方法/结果/跨案例残留/原始字节残留/局限，不含映射信息 | 否 | 是否二次脱敏待确认 |
 | `docs/TEST_REPORT.md` | 测试与验收报告 | 新增：73 单元测试、13 组 UI 状态测试、41 项端到端验收、未测试项说明 | 否 | 否 |
 | `docs/CHANGE_LIST.md` | 本文件 | 新增 | 否 | 否 |
-| `docs/RELEASE_NOTES_v2.0.3.md` | 2.0.3 发布说明 | 新增 | 否 | 发布前复核 |
+| `docs/RELEASE_NOTES_v2.0.3.md` | 2.0.3 发布说明 | 新增（含使用声明） | 否 | 已随 v2.0.3 发布 |
 | `docs/RELEASE_MANIFEST.md` | 发行文件清单 | 新增：文件、大小、SHA-256、数据清单 | 否 | 否 |
 | `docs/安装使用说明.txt` | 安装使用说明 | 更新为 2.0.3 声明/安装/反馈内容 | 否 | 否 |
 | `docs/安装包验收报告.json` | 验收报告 | 替换为 2.0.3 真实验收结果（41 项） | 否 | 否 |
@@ -56,9 +56,9 @@
 | 产物 | 路径（本机） | 说明 |
 |---|---|---|
 | 2.0.3 安装包 | `.../outputs/GitHub发布/2.0.3-发布候选/法律法规库-2.0.3-Windows-x64-安装包.exe` / `outputs/GitHub发布/2.0.3-发布候选/` | SHA-256 `6ec85c28bc31033bb7a493a20f44296e1d2ead0c99b9a46387a01eba0f9131d4` |
-| 校验/说明/源码包 | `outputs/GitHub发布/2.0.3-发布候选/` | 供所有者确认后上传 Release |
-| Git 提交 | 本地分支 `compliance/2.0.3` | **未推送**到 origin（需所有者确认） |
-| GitHub Release 2.0.3 | 未发布 | 需所有者确认后创建 |
+| 校验/说明/源码包 | `outputs/GitHub发布/2.0.3-发布候选/` | 已上传至 GitHub Release v2.0.3 |
+| Git 提交 | `compliance/2.0.3` 推送至 `origin/main` | 已推送（2026-12-16） |
+| GitHub Release 2.0.3 | https://github.com/2361025371-wq/law-library/releases/tag/v2.0.3 | 已发布，6 个附件已上传 |
 
 ## 五、未变更说明
 
