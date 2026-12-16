@@ -29,7 +29,7 @@ else:
     else:
         assert target.resolve()==(Path(os.environ['LOCALAPPDATA'])/'Programs'/'NationalLaws').resolve()
     assert (target/'.test-install').is_file()
-    assert (target/'.national-laws-install').read_text(encoding='utf-8').strip()=='2.0.2'
+    assert (target/'.national-laws-install').read_text(encoding='utf-8').strip()=='2.0.3'
     if args.action=='uninstall':
         sentinel=target/'sources'/'用户新增的验收文件.txt'
         sentinel.write_text('installer-qa-owned-residue',encoding='utf-8')

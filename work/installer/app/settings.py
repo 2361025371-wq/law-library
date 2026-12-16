@@ -9,7 +9,9 @@ def installation_root():
     return Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
 
 BASE = installation_root()
-VERSION = '2.0.2'
+VERSION = '2.0.3'
+PROJECT_URL = 'https://github.com/2361025371-wq/law-library'
+DATA_SNAPSHOT_DATE = '2026-12-13'
 COMMON_LAWS = ['中华人民共和国民法典','中华人民共和国刑法','中华人民共和国民事诉讼法','中华人民共和国刑事诉讼法','中华人民共和国行政诉讼法','中华人民共和国行政处罚法','中华人民共和国行政复议法','中华人民共和国公司法','中华人民共和国劳动合同法','中华人民共和国劳动法','中华人民共和国消费者权益保护法','中华人民共和国道路交通安全法','中华人民共和国治安管理处罚法','中华人民共和国行政强制法','中华人民共和国国家赔偿法','中华人民共和国律师法','中华人民共和国法律援助法']
 DEFAULTS = {
     'name': '法律法规检索系统', 'data_dir': 'data', 'source_root': 'sources',

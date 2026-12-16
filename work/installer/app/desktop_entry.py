@@ -30,7 +30,7 @@ def install_payload(archive):
             if number % 3000 == 0:
                 print(f'Installed {number}/{len(entries)} files', flush=True)
     write_config()
-    (BASE / '.national-laws-install').write_text('2.0.2\n', encoding='utf-8')
+    (BASE / '.national-laws-install').write_text('2.0.3\n', encoding='utf-8')
     print('Installation complete', flush=True)
 
 

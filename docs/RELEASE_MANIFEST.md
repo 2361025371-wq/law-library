@@ -1,0 +1,51 @@
+# 2.0.3 发行文件清单与校验（RELEASE_MANIFEST）
+
+日期：2026-12-16 · 状态：**发布候选，尚未推送/上传/发布**（需项目所有者确认）
+
+## 1. 二进制品
+
+| 文件 | 大小（字节） | SHA-256 | 说明 |
+|---|---:|---|---|
+| `法律法规库-2.0.3-Windows-x64-安装包.exe` | 1,609,269,460 | `b4ec1ea291cd95f997b86cd697e7099bb8476d95dd87cff957833a4293ea7995` | NSIS 安装包（未签名） |
+| `法律法规库-2.0.3-Windows-x64-安装包.exe.sha256` | — | 内容为上述值 | 校验文件 |
+| `法律法规库-2.0.3-合规整改版-源码及构建脚本.zip` | 见发布附件 `SHA256SUMS.txt` | 见发布附件 `SHA256SUMS.txt` | 源码、声明、文档与构建脚本（不含大体积数据） |
+
+发布建议附件名（ASCII，GitHub 会去除中文文件名）：`law-library-2.0.3-windows-x64-installer.exe`、同名 `.sha256`、`law-library-2.0.3-install-guide-zh.txt`、`law-library-2.0.3-release-notes-zh.md`、`law-library-2.0.3-acceptance-report.json`、`law-library-2.0.3-source.zip`。
+
+## 2. 数据清单（安装包内）
+
+| 项目 | 值 |
+|---|---|
+| 数据库 | `data/laws.sqlite3`，2,188,386,304 字节，SHA-256 `cbeffa2fac91101b0b66a199d5ae571e0a6e174d2a26b37e263f8e02de6cf84f` |
+| 数据版本 | `laws-cases-anonymized-v2-v3-20261216-095720`（metadata） |
+| 数据清单记录日期 | 2026-12-13（`data/data-manifest.json` 的 `data_updated_at` / `indexed_at`） |
+| 计数 | 来源文件 32,383；版本 32,343；正文单元 1,412,062；效力记录 31,803 |
+| 指导案例 | 540 件（最高人民法院 279、最高人民检察院 261），全部经脱敏处理 |
+| 安装负载 ZIP | 32,417 个条目（含 `legal/` 22 个文件），未压缩 3,379,002,126 字节，压缩约 1,597,296,371 字节 |
+
+## 3. 安装包含声明与许可
+
+安装后位于 `legal/`：
+- `README.md`、`NOTICE.md`、`TERMS_OF_USE.md`、`PRIVACY.md`、`DATA_SOURCES.md`、`THIRD_PARTY_LICENSES.md`、`SECURITY.md`、`CHANGELOG.md`
+- `THIRD_PARTY_LICENSES/` 14 个完整许可文本：Python 3.13.12、OpenSSL 3.6.3、SQLite 3.51.1、zlib 1.3.2、bzip2 1.0.8、xz 5.8.3（4 个文本）、libffi 3.4.4、expat 2.7.4、libmpdec 4.0.0、PyInstaller 6.20.0、NSIS 3.04。
+
+根目录另有 `使用说明.txt`、`NOTICE.md`、`config.json`、`law-library.exe`、`law-mcp.exe`、`_internal/`（运行时）。
+
+## 4. 发布前检查状态
+
+| 检查项 | 状态 |
+|---|---|
+| 源码提交到本地整改分支 `compliance/2.0.3` | 待本次提交（不推送） |
+| 推送 GitHub / 发布 Release / 上传附件 | **未执行**（需所有者确认） |
+| 代码签名 | 未签名（已在安装包与文档提示 SHA-256） |
+| 2.0.2 历史 Release | 保留不动（待所有者决定是否补充公告） |
+| 非公开敏感反馈渠道 | 待所有者在 GitHub 启用或公布邮箱 |
+| 图标授权、VC++/Unicode 许可文本 | 待所有者确认/补充 |
+| 跨案例同名残留二次处理 | 未处理，已披露（见核查报告） |
+
+## 5. 发布前建议步骤（所有者确认后）
+
+1. `git push -u origin compliance/2.0.3`，合并至 `main`（或直接推送分支）。
+2. 在 GitHub 创建 `v2.0.3` Release，正文使用 `docs/RELEASE_NOTES_v2.0.3.md`。
+3. 上传安装包、校验文件、源码包、说明与验收报告（文件名改为 ASCII 以避免 GitHub 去中文）。
+4. 发布后核对 Release 页面 SHA-256 与本文档一致，并更新仓库 README 中“已公开版本”说明。

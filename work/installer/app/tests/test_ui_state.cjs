@@ -126,6 +126,7 @@ console.log('Passed: local-only filters, cleared hidden constraints, linked loca
   await document.querySelector('#copy-mcp').onclick();})();
   `,ctx);
   assert(element('utility-content').innerHTML.includes('本地接入')&&element('utility-content').innerHTML.includes('远程接入'));
+  assert(element('utility-content').innerHTML.includes('接入第三方人工智能客户端后')&&element('utility-content').innerHTML.includes('人工智能生成内容仅供参考'));
   assert(JSON.parse(ctx.copiedConfig).mcpServers['national-laws-local']);
   await vm.runInContext(`
   (async()=>{document.querySelector('#mcp-remote').onclick();
@@ -324,4 +325,20 @@ if(process.env.LAW_READER_TOC_FIXTURE){
   assert.equal(ctx.tocMove.offset,0);
   assert.equal(ctx.tocMove.target,info.outline[0].unit_id);
   console.log('Passed: real Qitaihe contents omitted, five working chapter targets, all 36 articles retained and original links redirected.');
+}
+
+// 2.0.3 compliance UI checks (non-blocking notices and desensitization labels).
+{
+  const complianceHtml=fs.readFileSync(path.join(__dirname,'../web/index.html'),'utf8');
+  assert(complianceHtml.includes('非官方法律法规检索工具｜本地离线数据｜法律适用请以官方现行有效文本为准。'));
+  assert(complianceHtml.includes('id="about-open"')&&complianceHtml.includes('/api/legal?id=terms')&&complianceHtml.includes('/api/legal?id=privacy')&&complianceHtml.includes('/api/legal?id=third_party'));
+  assert(complianceHtml.includes('https://github.com/2361025371-wq/law-library'));
+  const desensitizedCard=vm.runInContext("card({version_id:'case-d',title:'指导案例示例',category:'指导案例',subtype:'最高人民法院',category:'指导案例',desensitized:true,version_date:'',snippet:''})",ctx);
+  assert(desensitizedCard.includes('已脱敏'));
+  const plainCard=vm.runInContext("card({version_id:'law-d',title:'示例法律',category:'法律',desensitized:false,version_date:'2020-01-01',status:'现行有效',snippet:''})",ctx);
+  assert(!plainCard.includes('已脱敏'));
+  assert(vm.runInContext("desensitizedNotice({desensitized:true})",ctx).includes('并非未经修改的官方原文'));
+  assert.equal(vm.runInContext("desensitizedNotice({desensitized:false})",ctx),'');
+  assert.equal(vm.runInContext("desensitizedNotice({})",ctx),'');
+  console.log('Passed: compliance footer, desensitization badges and notices, no false label on unmodified laws.');
 }

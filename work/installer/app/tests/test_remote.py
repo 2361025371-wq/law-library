@@ -129,6 +129,13 @@ class RemoteTests(unittest.TestCase):
         self.assertEqual(law['sources'][0]['source_path'],'file.docx')
         self.assertEqual(law['efficacy_status'],law['status'])
         self.assertIn('law_source',law);self.assertIn('version_info',law)
+        self.assertIn('compliance_info',law);self.assertFalse(law['desensitized'])
+        info=law['compliance_info']
+        for key in ('issuing_authority','publication_date','effective_date','status','status_note','source_rel','data_snapshot_date','desensitized','desensitization_note'):
+            self.assertIn(key,info)
+        self.assertIn('data_version',info) if 'data_version' in info else None
+        self.assertIn('legal_notice',law);self.assertIn('非官方',law['legal_notice'])
+        self.assertIn('data_snapshot_date',law)
         self.assertNotIn(str(self.root),json.dumps(law,ensure_ascii=False))
         with patch.dict(mcp_server.FUNCTIONS,{'get_catalog':lambda:1/0}):
             result=self.call('get_catalog');self.assertTrue(result['isError']);self.assertNotIn('division',str(result))

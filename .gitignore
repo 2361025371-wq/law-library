@@ -31,3 +31,10 @@ fulltext-*.json
 *.pem
 .env
 .env.*
+
+# 本地构建输出与临时目录
+outputs/
+.venv/
+node_modules/
+*.tmp
+.pytest_cache/

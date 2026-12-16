@@ -8,7 +8,7 @@ from parsing import compact,parse_query,fts_expression,cn_number,ARTICLE
 from storage import connect,DATA,CONFIG
 from effectivity import STATUS_SQL
 
-VERSION_COLUMNS='v.id AS version_id,v.family_id,v.title,v.category,v.subtype,v.region,v.version_date,v.date_basis,v.status,v.status_basis,v.warnings,v.source_count,v.unit_count,v.article_count,v.latest_local,v.primary_source,v.effective_from,v.effective_until,v.superseded_on,v.status_evidence,v.effectivity_date_note,v.status_as_of,v.status_rule'
+VERSION_COLUMNS='v.id AS version_id,v.family_id,v.title,v.category,v.subtype,v.region,v.authority_candidate,v.version_date,v.date_basis,v.status,v.status_basis,v.warnings,v.source_count,v.unit_count,v.article_count,v.latest_local,v.primary_source,v.effective_from,v.effective_until,v.superseded_on,v.status_evidence,v.effectivity_date_note,v.status_as_of,v.status_rule'
 CATEGORY_ORDER="CASE v.category WHEN '宪法' THEN 0 WHEN '法律' THEN 1 WHEN '司法解释' THEN 2 WHEN '行政法规' THEN 3 WHEN '监察法规' THEN 4 WHEN '地方法规' THEN 5 WHEN '指导案例' THEN 6 ELSE 7 END"
 CASE_NUMBER_ORDER="CASE WHEN v.category='指导案例' THEN CASE v.subtype WHEN '最高人民法院' THEN 0 ELSE 1 END ELSE 0 END,CASE WHEN v.category='指导案例' THEN CAST(replace(replace(replace(substr(v.title,1,instr(v.title,'号')-1),'指导性案例',''),'指导案例',''),'检例第','') AS INTEGER) ELSE 0 END"
 
@@ -316,6 +316,12 @@ def _with_provenance(function):
                         case_details[row['version_id']].update(reader_presentation(units))
         updated=meta.get('data_updated_at',meta.get('indexed_at'))
         data_version=meta.get('data_version') or ('index-'+str(updated) if updated else 'unknown')
+        snapshot_date=str(updated)[:10] if updated else '未知'
+        anon=meta.get('anonymization') if isinstance(meta.get('anonymization'),dict) else {}
+        desensitized_scope=str(anon.get('scope') or '')
+        legal_notice=('本工具为个人独立开发的非官方法律法规检索工具，内容仅供法律学习、研究与法规查询参考，不构成正式法律意见；'
+                      '法律适用请以有权机关正式公布的现行有效文本为准；经脱敏处理的指导案例并非未经修改的官方原文。'
+                      '接入第三方人工智能客户端时，查询内容与检索结果可能被传输至该第三方服务，请勿输入依法应当保密或未经授权披露的信息。')
         def enrich(value):
             if isinstance(value,list):
                 for item in value: enrich(item)
@@ -326,11 +332,27 @@ def _with_provenance(function):
                 if 'source_path' in value: value['source_path']=value.get('source_rel','')
                 for item in list(value.values()): enrich(item)
                 if 'version_id' in value and 'title' in value:
-                    value['law_source']={'collection':'法律法规数据库下载快照','source_rel':value.get('primary_source'),'official_url':None,'verification':'本地原件来源，未逐件联网核验'}
+                    value['law_source']={'collection':'法规数据本地快照','source_rel':value.get('primary_source'),'official_url':None,'verification':'本地来源文件，未逐件联网核验'}
                     value['efficacy_status']=value.get('status')
                     value['version_info']={'version_id':value['version_id'],'version_date':value.get('version_date'),'date_basis':value.get('date_basis')}
                     value['data_version']=data_version
                     value['data_updated_at']=updated
+                    value['data_snapshot_date']=snapshot_date
+                    is_case=value.get('category')=='指导案例'
+                    desensitized=bool(is_case and desensitized_scope=='指导案例')
+                    value['desensitized']=desensitized
+                    value['compliance_info']={
+                        'issuing_authority':value.get('authority_candidate') or '未知或暂缺',
+                        'publication_date':value.get('version_date') or '未知或暂缺',
+                        'publication_date_basis':value.get('date_basis') or '版本日期为文件名线索，不等同公布日期',
+                        'effective_date':value.get('effective_from') or '未知或暂缺',
+                        'status':value.get('status') or '未知',
+                        'status_note':'效力状态依据本地快照规则，未逐件联网核验；具体以有权机关正式公布的现行有效文本为准',
+                        'source_rel':value.get('primary_source') or '未知',
+                        'data_snapshot_date':snapshot_date,
+                        'desensitized':desensitized,
+                        'desensitization_note':('已经脱敏处理，文本并非未经修改的官方原文，不保证完全消除个人信息识别风险' if desensitized else '正文未作脱敏处理'),
+                    }
                     if value.get('category')=='指导案例':
                         from urllib.parse import urlsplit
                         details=case_details.get(value['version_id'],{})
@@ -341,7 +363,9 @@ def _with_provenance(function):
         enrich(result)
         result['data_version']=data_version
         result['data_updated_at']=updated
+        result['data_snapshot_date']=snapshot_date
         result['schema_version']=meta.get('schema_version','1')
+        result['legal_notice']=legal_notice
         return result
     return wrapped
 

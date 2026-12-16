@@ -81,7 +81,7 @@ for name, digest in source_rows:
         assert hashlib.file_digest(stream,'sha256').hexdigest()==digest,name
 check('Every indexed original file exists and matches SHA-256 (32383 files)')
 initialized=mcp(initial,'initialize',{'protocolVersion':'2025-11-25','capabilities':{},'clientInfo':{'name':'offline-installer-test','version':'1'}})
-check('MCP initializes with no Python or Node on PATH',initialized['serverInfo']['version']=='2.0.2')
+check('MCP initializes with no Python or Node on PATH',initialized['serverInfo']['version']=='2.0.3')
 tools=mcp(initial,'tools/list')['tools']
 check('All six MCP tools are available',len(tools)==6)
 civil=call(initial,'search_laws',{'query':'民法55','view':'articles'})
@@ -113,6 +113,12 @@ check('Desktop launcher starts a service for its own installation',json.loads(ge
 page=get(url+'/').decode('utf-8')
 check('Web page renders the product','<!doctype html' in page.lower())
 check('Web page brand has 国家 removed','法律法规库' in page and '国家法律法规' not in page)
+check('Web page includes compliance footer and legal links','非官方法律法规检索工具' in page and '/api/legal?id=terms' in page and 'id="about-open"' in page)
+about=json.loads(get(url+'/api/about'))
+check('About info exposes version, non-official status and snapshot date',about['version']=='2.0.3' and about['official'] is False and bool(about.get('data_snapshot_date')))
+terms=get(url+'/api/legal?id=terms').decode('utf-8')
+check('Bundled legal statement is served locally','使用声明' in terms and bool(get(url+'/api/legal?id=third_party')))
+check('Bundled legal docs and third-party license files exist',(initial/'legal'/'TERMS_OF_USE.md').is_file() and (initial/'legal'/'PRIVACY.md').is_file() and len(list((initial/'legal'/'THIRD_PARTY_LICENSES').iterdir()))>=5)
 check('Website MCP config uses installation path',json.loads(get(url+'/api/mcp-config'))['mcpServers']['national-laws-local']['command']==str(initial/'law-mcp.exe'))
 source_id=None
 with sqlite3.connect(database.as_uri()+'?mode=ro',uri=True) as connection:

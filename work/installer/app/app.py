@@ -1,4 +1,4 @@
-from settings import cli,VERSION
+from settings import cli,VERSION,PROJECT_URL,DATA_SNAPSHOT_DATE
 CLI_ARGS=cli('streamable-http') if __name__=='__main__' else None
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlparse,parse_qs,quote
@@ -20,10 +20,46 @@ from client_config import local_config,remote_config
 
 API={'search':search_laws,'law':get_law,'article':get_article,'versions':list_versions,'compare':compare_versions,'catalog':get_catalog,'statuses':get_statuses}
 IMPORT_LOCK=threading.Lock()
+LEGAL_DOCS={'readme':'README.md','notice':'NOTICE.md','terms':'TERMS_OF_USE.md','privacy':'PRIVACY.md','sources':'DATA_SOURCES.md','third_party':'THIRD_PARTY_LICENSES.md','security':'SECURITY.md'}
 
 
 def mcp_config():
     return local_config(CONFIG['data_dir'],CONFIG['source_root'])
+
+
+def project_info():
+    meta={}
+    try:
+        manifest=DATA/'data-manifest.json'
+        if manifest.is_file():
+            payload=json.loads(manifest.read_text(encoding='utf-8'))
+            meta=payload.get('metadata') if isinstance(payload.get('metadata'),dict) else {}
+    except (OSError,ValueError):
+        meta={}
+    snapshot=str(meta.get('data_updated_at') or meta.get('indexed_at') or '')[:10] or DATA_SNAPSHOT_DATE
+    anon=meta.get('anonymization') if isinstance(meta.get('anonymization'),dict) else {}
+    return {
+        'name':'法律法规库','version':VERSION,'official':False,
+        'nature':'个人独立开发的非官方法律法规检索工具，主要用于法律学习、学术研究及法规查询。',
+        'data_snapshot_date':snapshot,
+        'data_version':meta.get('data_version') or '未知',
+        'desensitized_scope':anon.get('scope') or '',
+        'developer':{'display_name':'个人开发者（项目所有者）','github':'https://github.com/2361025371-wq'},
+        'links':{'github':PROJECT_URL,'releases':PROJECT_URL+'/releases','issues':PROJECT_URL+'/issues'},
+        'legal_docs':{
+            'readme':{'title':'项目说明','url':'/api/legal?id=readme'},
+            'notice':{'title':'数据来源及第三方权利声明','url':'/api/legal?id=notice'},
+            'terms':{'title':'使用声明与使用条件','url':'/api/legal?id=terms'},
+            'privacy':{'title':'数据处理与隐私说明','url':'/api/legal?id=privacy'},
+            'sources':{'title':'法律数据来源记录','url':'/api/legal?id=sources'},
+            'third_party':{'title':'第三方组件及许可证','url':'/api/legal?id=third_party'},
+            'security':{'title':'安全与敏感信息反馈','url':'/api/legal?id=security'},
+        },
+        'feedback':{
+            'general':'一般问题与法律文本纠错：GitHub Issues（请勿在公开 Issue 中填写个人敏感信息）',
+            'sensitive':'涉及个人信息、隐私或其他敏感事项：请勿公开披露；非公开反馈渠道待项目所有者确认，详见 SECURITY.md。',
+        },
+    }
 
 
 def home_html():
@@ -86,6 +122,13 @@ class Handler(BaseHTTPRequestHandler):
             if url.path=='/api/server-info':
                 return self.send({'remote':getattr(self.server,'remote_mode',False),'public_url':CONFIG['public_url'] or f'http://127.0.0.1:{self.server.server_port}','local_admin':not getattr(self.server,'remote_mode',False) and CONFIG['enable_local_admin']})
             if url.path.startswith('/api/') and not self.authorize(): return
+            if url.path=='/api/about': return self.send(project_info())
+            if url.path=='/api/legal':
+                name=LEGAL_DOCS.get(params.get('id',''))
+                if not name: return self.send({'error':'未知声明文档'},404)
+                document=BASE/'legal'/name
+                if not document.is_file(): return self.send({'error':'该声明文档未随本安装提供'},404)
+                return self.send(document.read_text(encoding='utf-8'),content_type='text/plain; charset=utf-8')
             if url.path=='/api/mcp-config':
                 if params.get('mode')=='remote': return self.send(remote_config((CONFIG['public_url'] or f'http://127.0.0.1:{self.server.server_port}').rstrip('/')+'/mcp'))
                 if getattr(self.server,'remote_mode',False): return self.send({'error':'本地配置请在本地安装目录生成'},403)

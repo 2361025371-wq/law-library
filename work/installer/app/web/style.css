@@ -118,3 +118,19 @@ dialog.compare-dialog[open]{display:flex;flex-direction:column;width:min(1280px,
 @media(max-width:760px){.reader-document{padding-top:22px}.reader-masthead{padding-bottom:16px;margin-bottom:18px}.reader-version-controls{gap:7px}.document-frontmatter{padding-bottom:16px}}
 .mcp-tabs{display:flex;gap:8px;margin:8px 0 20px}.mcp-tabs .active{background:#8f3c36;color:#fff}.mcp-form{display:grid;gap:14px}.mcp-form label{display:grid;gap:8px;font-weight:600}.mcp-form input{width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:8px;padding:10px;font:inherit}.mcp-form pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:42vh;overflow:auto}.mcp-form p{margin:4px 0;font-weight:400}#auth-dialog{max-width:480px;border:1px solid #ddd;border-radius:14px;padding:24px}#auth-dialog::backdrop{background:#0005}
 @media(max-width:600px){#search-panel[data-filter-layout=inline] .advanced-inline .date-field{width:100%}#search-panel[data-filter-layout=inline] #match-filter .filter-trigger,#search-panel[data-filter-layout=inline] #status-filter .filter-trigger{min-width:0}.advanced-inline .date-label-short{display:none}.advanced-inline .date-label-full{display:inline}}
+
+/* 2.0.3 compliance notices: keep the existing visual language, low-key and readable. */
+.compliance-footer{display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 0 18px;border-top:1px solid var(--line);margin-top:14px;font-size:12px;line-height:1.7;color:var(--sub);text-align:center}
+.compliance-footer p{margin:0}
+.compliance-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center}
+.compliance-links a,.compliance-links .link-button,.about-grid a{color:var(--accent-deep);text-decoration:underline;text-underline-offset:2px;font-size:inherit;background:none;padding:0}
+.link-button{display:inline;cursor:pointer}
+.desensitized-badge{background:var(--accent-soft)!important;color:var(--accent-deep)!important;border:1px solid var(--accent-line)}
+.desensitized-notice{background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-deep);border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.7;margin:0 0 10px}
+.mcp-compliance-note{font-size:12px!important;line-height:1.75;color:var(--sub);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0 0!important}
+.about-grid{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.75;overflow:auto}
+.about-grid dl{display:grid;grid-template-columns:6.5em 1fr;gap:6px 10px;margin:4px 0;padding:10px 12px;background:var(--soft);border:1px solid var(--line);border-radius:9px}
+.about-grid dt{font-weight:600;color:var(--text)}
+.about-grid dd{margin:0;color:var(--sub);overflow-wrap:anywhere}
+.about-links{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;color:var(--sub)}
+.about-grid>p{margin:4px 0}
