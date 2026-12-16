@@ -45,7 +45,7 @@
 
 ## 5. 发布记录
 
-1. 已推送 GitHub `main`（提交 `6cf6f27` 及后续命名调整提交）。
+1. 已推送 GitHub `main`（最终提交见仓库历史）。
 2. 已创建 Release `v2.0.3`，发布名称「法律法规库」，正文使用 `docs/RELEASE_NOTES_v2.0.3.md`。
 3. 已上传 6 个 ASCII 附件：`law-library-windows-x64-installer.exe`、`.exe.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`。
 4. 已核对 Release 页面 SHA-256 与本文档一致，并更新 README 说明。
