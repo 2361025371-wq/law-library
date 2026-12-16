@@ -1,6 +1,6 @@
-# 2.0.3 发行文件清单与校验（RELEASE_MANIFEST）
+# 1.0.0 发行文件清单与校验（RELEASE_MANIFEST）
 
-日期：2026-12-16 · 状态：**已推送并发布**（GitHub main 与 Release v2.0.3）
+日期：2026-12-16 · 状态：**已推送并发布**（对外说明版本 1.0.0；发布标签 v2.0.3）
 
 ## 1. 二进制品
 
@@ -36,9 +36,9 @@
 | 检查项 | 状态 |
 |---|---|
 | 源码提交并推送到 GitHub main | 已完成（2026-12-16） |
-| 发布 Release v2.0.3 并上传附件 | 已完成（6 个附件） |
+| 发布 Release（说明版本 1.0.0，标签 v2.0.3）并上传附件 | 已完成（6 个附件） |
 | 代码签名 | 未签名（已在安装包与文档提示 SHA-256） |
-| 2.0.2 历史 Release | 保留不动（待所有者决定是否补充公告） |
+| 2.0.2 历史 Release | 已从 GitHub 下架并删除 tag |
 | 非公开敏感反馈渠道 | 待所有者在 GitHub 启用或公布邮箱 |
 | 图标授权、VC++/Unicode 许可文本 | 待所有者确认/补充 |
 | 跨案例同名残留二次处理 | 未处理，已披露（见核查报告） |
@@ -46,6 +46,6 @@
 ## 5. 发布记录
 
 1. 已推送 GitHub `main`（最终提交见仓库历史）。
-2. 已创建 Release `v2.0.3`，发布名称「法律法规库」，正文使用 `docs/RELEASE_NOTES_v2.0.3.md`。
+2. 当前 Release 标签为 `v2.0.3`，发布名称「法律法规库」，正文使用 `docs/RELEASE_NOTES_v1.0.0.md`（对外说明版本 1.0.0）。
 3. 已上传 6 个 ASCII 附件：`law-library-windows-x64-installer.exe`、`.exe.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`。
 4. 已核对 Release 页面 SHA-256 与本文档一致，并更新 README 说明。

@@ -1,6 +1,8 @@
 # 法律法规库 Release Notes
 
-发布日期：2026-12-16（已发布：https://github.com/Chan-law/law-library/releases/tag/v2.0.3）
+> 对外发布说明版本：**1.0.0**。本次只调整说明文字与发布列表，安装包内容、SHA-256 校验值及程序内部版本标识均未修改。
+
+发布日期：2026-12-16（说明版本 1.0.0；发布标签仍为 `v2.0.3`）
 目标平台：Windows 10/11 x64
 数据快照：32,383 份来源文件、32,343 个文本版本、1,412,062 个正文单元；数据清单记录日期 2026-12-13
 
@@ -47,7 +49,7 @@
 - 大小：1,609,270,865 字节
 - SHA-256：`6ec85c28bc31033bb7a493a20f44296e1d2ead0c99b9a46387a01eba0f9131d4`
 - 完整安装约 3.4 GiB，建议磁盘至少空余 6 GiB。
-- 已推送至 GitHub main 并发布 Release v2.0.3；附件采用英文 ASCII 文件名（GitHub 会去除中文文件名）：`law-library-windows-x64-installer.exe`、`.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`。
+- 已推送至 GitHub main；当前 Release 对外说明版本为 1.0.0，标签仍为 v2.0.3；附件采用英文 ASCII 文件名（GitHub 会去除中文文件名）：`law-library-windows-x64-installer.exe`、`.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`。
 
 ## 已知问题与限制
 
