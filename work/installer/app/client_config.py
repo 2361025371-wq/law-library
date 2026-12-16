@@ -26,6 +26,14 @@ def local_runtime(root):
 
 def local_config(data_dir=None,source_root=None,install_dir=None):
     root=Path(install_dir).resolve() if install_dir else BASE
+    if (root/'start-web.sh').is_file():
+        # macOS/Linux portable package: use python3 from PATH and absolute data paths.
+        command='python3'
+        args=['-X','utf8',str(root/'app'/'mcp_server.py'),'--transport','stdio']
+        if os.environ.get('LAW_CONFIG'):args+=['--config',str(project_path(os.environ['LAW_CONFIG']).resolve())]
+        if data_dir:args+=['--data-dir',str(Path(data_dir).resolve())]
+        if source_root:args+=['--source-root',str(Path(source_root).resolve())]
+        return {'mcpServers':{'national-laws-local':{'command':command,'args':args}}}
     command,args=local_runtime(root)
     if os.environ.get('LAW_CONFIG'):args+=['--config',install_relative(project_path(os.environ['LAW_CONFIG']),root)]
     if data_dir:args+=['--data-dir',install_relative(data_dir,root)]
@@ -42,10 +50,10 @@ def remote_config(url,token='YOUR_API_TOKEN'):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description='Generate MCP client JSON')
-    parser.add_argument('--remote-url'); parser.add_argument('--output',default=str(BASE/'mcp-config.json'))
+    parser.add_argument('--remote-url'); parser.add_argument('--output',default=str(BASE/'mcp-config.json')); parser.add_argument('--install-dir')
     args=parser.parse_args()
     from storage import CONFIG
-    value=remote_config(args.remote_url) if args.remote_url else local_config(CONFIG['data_dir'],CONFIG['source_root'])
+    value=remote_config(args.remote_url) if args.remote_url else local_config(CONFIG['data_dir'],CONFIG['source_root'],args.install_dir)
     destination=Path(args.output)
     destination.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print('已生成：'+str(destination.resolve()))

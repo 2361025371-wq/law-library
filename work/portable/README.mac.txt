@@ -1,0 +1,12 @@
+法律法规库 macOS 便携版（发布说明版本 1.0.0）
+
+要求：macOS 11+，Python 3.11+（自带 sqlite3 FTS5）。这是 Python 便携包，不是 .app 安装包。
+
+1. 解压后进入目录。
+2. sh ./generate-mcp-config.sh
+3. sh ./start-web.sh
+4. 浏览器打开 http://127.0.0.1:8877
+5. 前台运行按 Ctrl+C 停止；后台运行用 sh ./start-web.sh --background 与 sh ./stop-web.sh。
+6. AI 客户端接入：把生成的 mcp-config.json 合并到客户端配置；命令为 python3，参数为包内 mcp_server.py 和数据目录。
+
+数据为本地离线快照，仅供辅助检索与学习参考；法律适用请以有权机关正式公布的现行有效文本为准。详细声明见 legal 目录。

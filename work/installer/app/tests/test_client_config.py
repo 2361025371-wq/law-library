@@ -21,6 +21,16 @@ class InstalledMCPTests(unittest.TestCase):
             self.assertEqual(Path(server['command']),(root/'law-mcp.exe').resolve())
             self.assertEqual(server['args'],['--transport','stdio','--data-dir','data','--source-root','sources'])
 
+    def test_portable_uses_python3_and_absolute_paths(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)/'portable';(root/'app').mkdir(parents=True)
+            (root/'start-web.sh').write_text('#!/bin/sh\n',encoding='utf-8')
+            (root/'app/mcp_server.py').touch()
+            server=client_config.local_config(root/'data',root/'sources',install_dir=root)['mcpServers']['national-laws-local']
+            self.assertEqual(server['command'],'python3')
+            self.assertEqual(server['args'][:5],['-X','utf8',str(root/'app/mcp_server.py'),'--transport','stdio'])
+            self.assertEqual(server['args'][-4:],['--data-dir',str((root/'data').resolve()),'--source-root',str((root/'sources').resolve())])
+
     def test_bundled_python_precedes_web_interpreter(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);(root/'python').mkdir();(root/'python/python.exe').touch()
