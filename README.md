@@ -3,8 +3,8 @@
 Windows 10/11 x64 离线法规检索桌面应用，自带本机只读 MCP 服务，可接入支持 stdio 的 AI 客户端。
 
 - 当前版本：**2.0.2（脱敏版）**
-- 安装包：见本仓库 **Releases** 页面
-- 安装包文件名：`法律法规库-2.0.2-脱敏版-Windows-x64-安装包.exe`（约 1.61 GB）
+- 发布页：https://github.com/2361025371-wq/law-library/releases/tag/v2.0.2
+- 安装包附件名：`law-library-2.0.2-windows-x64-installer.exe`（约 1.61 GB，本地原文件名 `法律法规库-2.0.2-脱敏版-Windows-x64-安装包.exe`；GitHub 附件名不含中文，故用英文名）
 - SHA-256：`3b92c6f8340664427ed4aeddb82e707db1264f1666326f3e606c5d69c6a9e548`
 - 数据快照：32,383 份入库原件、32,343 个文本版本、1,412,062 个正文单元；其中 540 件指导案例已脱敏
 
