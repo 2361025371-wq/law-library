@@ -42,7 +42,7 @@
     "Uninstall removes installed legal docs",
     "Uninstall preserves a file added after installation"
   ],
-  "installer": "C:\\Users\\23610\\Documents\\Codex\\2026-12-13\\new-chat\\work\\compliance-2.0.3-r2\\outputs\\法律法规库-2.0.3-Windows-x64-安装包.exe",
+  "installer": "C:\\Users\\23610\\Documents\\Codex\\2026-12-13\\new-chat\\outputs\\GitHub发布\\2.0.3-发布候选\\法律法规库-Windows-x64-安装包.exe",
   "database_sha256": "cbeffa2fac91101b0b66a199d5ae571e0a6e174d2a26b37e263f8e02de6cf84f",
   "counts": {
     "sources": 32383,

@@ -6,11 +6,11 @@
 
 | 文件 | 大小（字节） | SHA-256 | 说明 |
 |---|---:|---|---|
-| `法律法规库-2.0.3-Windows-x64-安装包.exe` | 1,609,270,865 | `6ec85c28bc31033bb7a493a20f44296e1d2ead0c99b9a46387a01eba0f9131d4` | NSIS 安装包（未签名） |
-| `法律法规库-2.0.3-Windows-x64-安装包.exe.sha256` | — | 内容为上述值 | 校验文件 |
-| `法律法规库-2.0.3-合规整改版-源码及构建脚本.zip` | 见发布附件 `SHA256SUMS.txt` | 见发布附件 `SHA256SUMS.txt` | 源码、声明、文档与构建脚本（不含大体积数据） |
+| `法律法规库-Windows-x64-安装包.exe` | 1,609,270,865 | `6ec85c28bc31033bb7a493a20f44296e1d2ead0c99b9a46387a01eba0f9131d4` | NSIS 安装包（未签名） |
+| `法律法规库-Windows-x64-安装包.exe.sha256` | — | 内容为上述值 | 校验文件 |
+| `法律法规库-源码及构建脚本.zip` | 见发布附件 `SHA256SUMS.txt` | 见发布附件 `SHA256SUMS.txt` | 源码、声明、文档与构建脚本（不含大体积数据） |
 
-发布建议附件名（ASCII，GitHub 会去除中文文件名）：`law-library-2.0.3-windows-x64-installer.exe`、同名 `.sha256`、`law-library-2.0.3-install-guide-zh.txt`、`law-library-2.0.3-release-notes-zh.md`、`law-library-2.0.3-acceptance-report.json`、`law-library-2.0.3-source.zip`。
+发布建议附件名（ASCII，GitHub 会去除中文文件名）：`law-library-windows-x64-installer.exe`、同名 `.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`。
 
 ## 2. 数据清单（安装包内）
 
@@ -45,7 +45,7 @@
 
 ## 5. 发布记录
 
-1. `git push -u origin compliance/2.0.3`，合并至 `main`（或直接推送分支）。
-2. 在 GitHub 创建 `v2.0.3` Release，正文使用 `docs/RELEASE_NOTES_v2.0.3.md`。
-3. 上传安装包、校验文件、源码包、说明与验收报告（文件名改为 ASCII 以避免 GitHub 去中文）。
-4. 发布后核对 Release 页面 SHA-256 与本文档一致，并更新仓库 README 中“已公开版本”说明。
+1. 已推送 GitHub `main`（提交 `6cf6f27` 及后续命名调整提交）。
+2. 已创建 Release `v2.0.3`，发布名称「法律法规库」，正文使用 `docs/RELEASE_NOTES_v2.0.3.md`。
+3. 已上传 6 个 ASCII 附件：`law-library-windows-x64-installer.exe`、`.exe.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`。
+4. 已核对 Release 页面 SHA-256 与本文档一致，并更新 README 说明。

@@ -1,4 +1,4 @@
-# 2.0.3 整改文件修改清单（CHANGE_LIST）
+# 法律法规库整改文件修改清单（CHANGE_LIST）
 
 基准版本：2.0.2（main `382cf29`） · 整改分支：`compliance/2.0.3` · 日期：2026-12-16
 
@@ -55,7 +55,7 @@
 
 | 产物 | 路径（本机） | 说明 |
 |---|---|---|
-| 2.0.3 安装包 | `.../outputs/GitHub发布/2.0.3-发布候选/法律法规库-2.0.3-Windows-x64-安装包.exe` / `outputs/GitHub发布/2.0.3-发布候选/` | SHA-256 `6ec85c28bc31033bb7a493a20f44296e1d2ead0c99b9a46387a01eba0f9131d4` |
+| 2.0.3 安装包 | `.../outputs/GitHub发布/2.0.3-发布候选/法律法规库-Windows-x64-安装包.exe` / `outputs/GitHub发布/2.0.3-发布候选/` | SHA-256 `6ec85c28bc31033bb7a493a20f44296e1d2ead0c99b9a46387a01eba0f9131d4` |
 | 校验/说明/源码包 | `outputs/GitHub发布/2.0.3-发布候选/` | 已上传至 GitHub Release v2.0.3 |
 | Git 提交 | `compliance/2.0.3` 推送至 `origin/main` | 已推送（2026-12-16） |
 | GitHub Release 2.0.3 | https://github.com/2361025371-wq/law-library/releases/tag/v2.0.3 | 已发布，6 个附件已上传 |

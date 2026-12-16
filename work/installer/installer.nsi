@@ -4,7 +4,7 @@
 !include "FileFunc.nsh"
 !include "x64.nsh"
 Name "法律法规库"
-OutFile "..\..\outputs\法律法规库-2.0.3-Windows-x64-安装包.exe"
+OutFile "..\..\outputs\法律法规库-Windows-x64-安装包.exe"
 InstallDir "$LOCALAPPDATA\Programs\NationalLaws"
 InstallDirRegKey HKCU "Software\NationalLaws" "InstallDir"
 RequestExecutionLevel user
