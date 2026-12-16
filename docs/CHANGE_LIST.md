@@ -55,7 +55,7 @@
 
 | 产物 | 路径（本机） | 说明 |
 |---|---|---|
-| 2.0.3 安装包 | `.../new-chat/work/compliance-2.0.3/outputs/法律法规库-2.0.3-Windows-x64-安装包.exe` / `outputs/GitHub发布/2.0.3-发布候选/` | SHA-256 `b4ec1ea291cd95f997b86cd697e7099bb8476d95dd87cff957833a4293ea7995` |
+| 2.0.3 安装包 | `.../outputs/GitHub发布/2.0.3-发布候选/法律法规库-2.0.3-Windows-x64-安装包.exe` / `outputs/GitHub发布/2.0.3-发布候选/` | SHA-256 `6ec85c28bc31033bb7a493a20f44296e1d2ead0c99b9a46387a01eba0f9131d4` |
 | 校验/说明/源码包 | `outputs/GitHub发布/2.0.3-发布候选/` | 供所有者确认后上传 Release |
 | Git 提交 | 本地分支 `compliance/2.0.3` | **未推送**到 origin（需所有者确认） |
 | GitHub Release 2.0.3 | 未发布 | 需所有者确认后创建 |

@@ -8,6 +8,7 @@
 - 重写 `NOTICE.md` 为正式的《数据来源及第三方权利声明》。
 - 新增 `DATA_SOURCES.md`、`TERMS_OF_USE.md`、`PRIVACY.md`、`SECURITY.md`、`THIRD_PARTY_LICENSES.md`、`THIRD_PARTY_LICENSES/`、`COMPLIANCE_REVIEW.md`、`CHANGELOG.md`。
 - 新增 `docs/PERSONAL_INFO_PROTECTION_REPORT.md`、`docs/TEST_REPORT.md`、`docs/CHANGE_LIST.md`、`docs/RELEASE_NOTES_v2.0.3.md`、`docs/RELEASE_MANIFEST.md`。
+- 按项目所有者提供的文案补充数据来源、第三方权利及使用声明表述：不隶属/授权关系、文本提取与校验信息保留、第三方内容不意味着取得全部知识产权或再许可权、暂未授予统一开源许可证、反馈后更正/删除/停止分发，以及 Release 使用声明。
 - 所有法律声明随安装包放入 `legal/` 目录，安装后可从“关于本工具”和开始菜单“法律声明与第三方许可”查看。
 
 ### 界面与交互（不改变核心检索流程与视觉风格）
