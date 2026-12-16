@@ -63,7 +63,7 @@ for platform, readme in (('macos','README.mac.txt'), ('linux','README.linux.txt'
     cp(HERE/readme, STAGE/'README.txt')
     archive = OUT/f'law-library-1.0.0-{platform}-portable.tar.gz'
     print('packing', archive.name, flush=True)
-    subprocess.run(['tar','--format=gnu','-czf',str(archive),'-C',str(STAGE),'.'], check=True)
+    subprocess.run(['tar','-czf',str(archive),'-C',str(STAGE),'.'], check=True)
     archives.append({'name':archive.name,'size':archive.stat().st_size,'sha256':sha(archive)})
     print(json.dumps(archives[-1]), flush=True)
 (OUT/'SHA256SUMS.txt').write_text(''.join(f"{a['sha256']}  {a['name']}\n" for a in archives), encoding='utf-8')
