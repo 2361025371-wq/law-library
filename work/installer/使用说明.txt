@@ -18,7 +18,7 @@
 【声明文件与反馈】
 完整声明、第三方许可与数据来源记录位于安装目录 legal 子目录（README.md、NOTICE.md、TERMS_OF_USE.md、PRIVACY.md、DATA_SOURCES.md、THIRD_PARTY_LICENSES.md、SECURITY.md、CHANGELOG.md 及 THIRD_PARTY_LICENSES/ 目录），也可在工作台“关于本工具”查看。
 一般问题与法律文本纠错可通过 GitHub Issues 反馈；涉及个人信息、隐私及其他敏感事项的，请勿在公开 Issues 披露，处理渠道见 legal/SECURITY.md（非公开渠道待项目所有者确认）。
-项目地址：https://github.com/2361025371-wq/law-library
+项目地址：https://github.com/Chan-law/law-library
 
 安装包内含：独立程序及 Python 标准库运行环境、SQLite 法律索引、全部来源文件、网页工作台、原有图标及上述法律声明文件。
 数据快照：32,383 份入库来源文件、32,343 个文本版本、1,412,062 个正文单元，其中 540 件指导案例经脱敏处理；数据清单记录日期为 2026-12-13（data/data-manifest.json）。

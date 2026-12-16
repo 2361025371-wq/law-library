@@ -44,7 +44,7 @@ def project_info():
         'data_snapshot_date':snapshot,
         'data_version':meta.get('data_version') or '未知',
         'desensitized_scope':anon.get('scope') or '',
-        'developer':{'display_name':'个人开发者（项目所有者）','github':'https://github.com/2361025371-wq'},
+        'developer':{'display_name':'个人开发者（项目所有者）','github':'https://github.com/Chan-law'},
         'links':{'github':PROJECT_URL,'releases':PROJECT_URL+'/releases','issues':PROJECT_URL+'/issues'},
         'legal_docs':{
             'readme':{'title':'项目说明','url':'/api/legal?id=readme'},

@@ -332,7 +332,7 @@ if(process.env.LAW_READER_TOC_FIXTURE){
   const complianceHtml=fs.readFileSync(path.join(__dirname,'../web/index.html'),'utf8');
   assert(complianceHtml.includes('非官方法律法规检索工具｜本地离线数据｜法律适用请以官方现行有效文本为准。'));
   assert(complianceHtml.includes('id="about-open"')&&complianceHtml.includes('/api/legal?id=terms')&&complianceHtml.includes('/api/legal?id=privacy')&&complianceHtml.includes('/api/legal?id=third_party'));
-  assert(complianceHtml.includes('https://github.com/2361025371-wq/law-library'));
+  assert(complianceHtml.includes('https://github.com/Chan-law/law-library'));
   const desensitizedCard=vm.runInContext("card({version_id:'case-d',title:'指导案例示例',category:'指导案例',subtype:'最高人民法院',category:'指导案例',desensitized:true,version_date:'',snippet:''})",ctx);
   assert(desensitizedCard.includes('已脱敏'));
   const plainCard=vm.runInContext("card({version_id:'law-d',title:'示例法律',category:'法律',desensitized:false,version_date:'2020-01-01',status:'现行有效',snippet:''})",ctx);

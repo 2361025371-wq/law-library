@@ -1,6 +1,6 @@
 # 法律法规库 Release Notes
 
-发布日期：2026-12-16（已发布：https://github.com/2361025371-wq/law-library/releases/tag/v2.0.3）
+发布日期：2026-12-16（已发布：https://github.com/Chan-law/law-library/releases/tag/v2.0.3）
 目标平台：Windows 10/11 x64
 数据快照：32,383 份来源文件、32,343 个文本版本、1,412,062 个正文单元；数据清单记录日期 2026-12-13
 

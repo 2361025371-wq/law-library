@@ -19,7 +19,7 @@
 
 ### 3.1 一般问题（不含敏感信息）
 
-可通过 GitHub Issues 提交：https://github.com/2361025371-wq/law-library/issues
+可通过 GitHub Issues 提交：https://github.com/Chan-law/law-library/issues
 适合：无敏感细节的缺陷、兼容性问题、文档改进、法律文本明显错误。
 
 ### 3.2 安全漏洞、个人信息及敏感事项
