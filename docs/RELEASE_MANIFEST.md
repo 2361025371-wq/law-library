@@ -47,5 +47,5 @@
 
 1. 已推送 GitHub `main`（最终提交见仓库历史）。
 2. 当前 Release 标签为 `v2.0.3`，发布名称「法律法规库」，正文使用 `docs/RELEASE_NOTES_v1.0.0.md`（对外说明版本 1.0.0）。
-3. 已上传 6 个 ASCII 附件：`law-library-windows-x64-installer.exe`、`.exe.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`、`law-library-1.0.0-macos-portable.tar.gz`、`law-library-1.0.0-linux-portable.tar.gz`、`law-library-portable-SHA256SUMS.txt`、`law-library-portable-readme.txt`。
+3. 已上传 10 个 ASCII 附件：`law-library-windows-x64-installer.exe`、`.exe.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`、`law-library-1.0.0-macos-portable.tar.gz`、`law-library-1.0.0-linux-portable.tar.gz`、`law-library-portable-SHA256SUMS.txt`、`law-library-portable-readme.txt`。
 4. 已核对 Release 页面 SHA-256 与本文档一致，并更新 README 说明。
