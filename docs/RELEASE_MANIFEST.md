@@ -10,7 +10,7 @@
 | `法律法规库-Windows-x64-安装包.exe.sha256` | — | 内容为上述值 | 校验文件 |
 | `法律法规库-源码及构建脚本.zip` | 见发布附件 `SHA256SUMS.txt` | 见发布附件 `SHA256SUMS.txt` | 源码、声明、文档与构建脚本（不含大体积数据） |
 
-发布建议附件名（ASCII，GitHub 会去除中文文件名）：`law-library-windows-x64-installer.exe`、同名 `.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`、`law-library-1.0.0-macos-portable.tar.gz`、`law-library-1.0.0-linux-portable.tar.gz`、`law-library-portable-SHA256SUMS.txt`、`law-library-portable-readme.txt`。
+发布建议附件名（ASCII，GitHub 会去除中文文件名）：`law-library-windows-x64-installer.exe`、同名 `.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`、`law-library-1.0.0-macos-portable.tar.gz.part-01 至 part-04`、`law-library-1.0.0-linux-portable.tar.gz.part-01 至 part-04`、`law-library-portable-SHA256SUMS.txt`、`law-library-portable-readme.txt`。
 
 ## 2. 数据清单（安装包内）
 
@@ -36,7 +36,7 @@
 | 检查项 | 状态 |
 |---|---|
 | 源码提交并推送到 GitHub main | 已完成（2026-12-16） |
-| 发布 Release（说明版本 1.0.0，标签 v2.0.3）并上传附件 | 已完成（10 个附件，含 macOS/Linux 便携包） |
+| 发布 Release（说明版本 1.0.0，标签 v2.0.3）并上传附件 | 已完成（16 个附件，含 macOS/Linux 分卷） |
 | 代码签名 | 未签名（已在安装包与文档提示 SHA-256） |
 | 2.0.2 历史 Release | 已从 GitHub 下架并删除 tag |
 | 非公开敏感反馈渠道 | 待所有者在 GitHub 启用或公布邮箱 |
@@ -47,5 +47,5 @@
 
 1. 已推送 GitHub `main`（最终提交见仓库历史）。
 2. 当前 Release 标签为 `v2.0.3`，发布名称「法律法规库」，正文使用 `docs/RELEASE_NOTES_v1.0.0.md`（对外说明版本 1.0.0）。
-3. 已上传 10 个 ASCII 附件：`law-library-windows-x64-installer.exe`、`.exe.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`、`law-library-1.0.0-macos-portable.tar.gz`、`law-library-1.0.0-linux-portable.tar.gz`、`law-library-portable-SHA256SUMS.txt`、`law-library-portable-readme.txt`。
+3. 已上传 16 个 ASCII 附件：`law-library-windows-x64-installer.exe`、`.exe.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`、`law-library-1.0.0-macos-portable.tar.gz.part-01 至 part-04`、`law-library-1.0.0-linux-portable.tar.gz.part-01 至 part-04`、`law-library-portable-SHA256SUMS.txt`、`law-library-portable-readme.txt`。
 4. 已核对 Release 页面 SHA-256 与本文档一致，并更新 README 说明。

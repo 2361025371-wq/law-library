@@ -11,10 +11,10 @@
 | 系统 | 下载 |
 |---|---|
 | Windows 10/11 x64 | `law-library-windows-x64-installer.exe` |
-| macOS 11+ | `law-library-1.0.0-macos-portable.tar.gz` |
-| Linux x64/arm64 | `law-library-1.0.0-linux-portable.tar.gz` |
+| macOS 11+ | `law-library-1.0.0-macos-portable.tar.gz.part-01` 至 `part-04` |
+| Linux x64/arm64 | `law-library-1.0.0-linux-portable.tar.gz.part-01` 至 `part-04` |
 
-其他文件是校验值、说明或源码，普通用户不用下载。macOS/Linux 为 Python 便携包，要求 Python 3.11+；用法见 `law-library-portable-readme.txt`，校验见 `law-library-portable-SHA256SUMS.txt`。
+其他文件是校验值、说明或源码，普通用户不用下载。macOS/Linux 为 Python 便携包，要求 Python 3.11+；下载同一平台的 4 个分卷后用 `law-library-merge-parts.sh` 合并，用法见 `law-library-portable-readme.txt`，分卷校验见 `law-library-portable-SHA256SUMS.txt`。
 
 ## 使用声明
 

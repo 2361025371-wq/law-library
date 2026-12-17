@@ -2,11 +2,12 @@
 
 要求：macOS 11+，Python 3.11+（自带 sqlite3 FTS5）。这是 Python 便携包，不是 .app 安装包。
 
-1. 解压后进入目录。
-2. sh ./generate-mcp-config.sh
-3. sh ./start-web.sh
-4. 浏览器打开 http://127.0.0.1:8877
-5. 前台运行按 Ctrl+C 停止；后台运行用 sh ./start-web.sh --background 与 sh ./stop-web.sh。
-6. AI 客户端接入：把生成的 mcp-config.json 合并到客户端配置；命令为 python3，参数为包内 mcp_server.py 和数据目录。
+1. 下载 4 个 `.part-01` 至 `.part-04` 分卷，放在同一目录，运行 `sh ./merge-parts.sh law-library-1.0.0-macos-portable.tar.gz` 合并。
+2. 解压合并后的包并进入目录。
+3. sh ./generate-mcp-config.sh
+4. sh ./start-web.sh
+5. 浏览器打开 http://127.0.0.1:8877
+6. 前台运行按 Ctrl+C 停止；后台运行用 sh ./start-web.sh --background 与 sh ./stop-web.sh。
+7. AI 客户端接入：把生成的 mcp-config.json 合并到客户端配置；命令为 python3，参数为包内 mcp_server.py 和数据目录。
 
 数据为本地离线快照，仅供辅助检索与学习参考；法律适用请以有权机关正式公布的现行有效文本为准。详细声明见 legal 目录。

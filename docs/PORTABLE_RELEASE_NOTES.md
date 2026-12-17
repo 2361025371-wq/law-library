@@ -2,8 +2,13 @@
 
 发布说明版本：1.0.0。要求 Python 3.11+（含 SQLite FTS5）；这是 Python 便携包，不是 `.app`、`.deb` 或 `.rpm` 安装包。
 
-- `law-library-1.0.0-macos-portable.tar.gz`（macOS 11+）
-- `law-library-1.0.0-linux-portable.tar.gz`（常见 Linux x64/arm64）
-- 校验值：`law-library-portable-SHA256SUMS.txt`
+每个平台包分为 4 个分卷上传：
 
-使用：`tar -xzf <包名>` → `cd law-library`（解压目录名以实际为准）→ `sh ./generate-mcp-config.sh` → `sh ./start-web.sh` → 浏览器打开 `http://127.0.0.1:8877`。前台按 Ctrl+C 停止；后台用 `sh ./start-web.sh --background` 与 `sh ./stop-web.sh`。MCP 接入使用生成的 `mcp-config.json`。详细声明见包内 `legal/`。
+- macOS：`law-library-1.0.0-macos-portable.tar.gz.part-01` 至 `part-04`
+- Linux：`law-library-1.0.0-linux-portable.tar.gz.part-01` 至 `part-04`
+
+下载同一平台的 4 个分卷放到同一目录，运行 `sh ./merge-parts.sh <完整包名.tar.gz>`，再按包内 README 操作。
+
+- 分卷校验：`law-library-portable-SHA256SUMS.txt`
+- 合并脚本：`law-library-merge-parts.sh`
+- 简要说明：`law-library-portable-readme.txt`
