@@ -1,9 +1,9 @@
 # 法律法规库 Release Notes
 
-> 对外发布说明版本：**1.0.0**。Windows 安装包内容、SHA-256 校验值及程序内部版本标识均未修改；新增 macOS/Linux 便携包。
+> 对外发布说明版本：**1.0.0**。Windows 安装包内容、SHA-256 校验值及程序内部版本标识均未修改。
 
 发布日期：2026-12-16（说明版本 1.0.0；发布标签仍为 `v2.0.3`）
-目标平台：Windows 10/11 x64；macOS 11+；Linux x64/arm64（Python 便携包）
+目标平台：Windows 10/11 x64
 数据快照：32,383 份来源文件、32,343 个文本版本、1,412,062 个正文单元；数据清单记录日期 2026-12-13
 
 ## 下载文件
@@ -11,9 +11,8 @@
 | 系统 | 下载 |
 |---|---|
 | Windows 10/11 x64 | `law-library-windows-x64-installer.exe` |
-| macOS 11+ / Linux x64/arm64 | `law-library-1.0.0-macos-linux-portable.tar.gz.part-01` 至 `part-04` |
 
-其他文件是校验值、合并脚本或源码，普通用户不用下载。macOS/Linux 通用便携包要求 Python 3.11+；下载 4 个分卷后用 `law-library-merge-parts.sh` 合并，用法见包内 `README.txt`，分卷校验见 `law-library-portable-SHA256SUMS.txt`。
+其他文件是校验值或源码，普通用户不用下载。
 
 ## 使用声明
 
@@ -58,7 +57,7 @@
 - 大小：1,609,270,865 字节
 - SHA-256：`6ec85c28bc31033bb7a493a20f44296e1d2ead0c99b9a46387a01eba0f9131d4`
 - 完整安装约 3.4 GiB，建议磁盘至少空余 6 GiB。
-- 已推送至 GitHub main；当前 Release 对外说明版本为 1.0.0，标签仍为 v2.0.3；附件共 9 个：Windows 安装包及 `.sha256`、macOS/Linux 通用包 4 个分卷、分卷校验值、合并脚本、源码包。
+- 已推送至 GitHub main；当前 Release 对外说明版本为 1.0.0，标签仍为 v2.0.3；附件共 3 个：Windows 安装包、`.sha256` 校验值、源码包。
 
 ## 声明入口
 
