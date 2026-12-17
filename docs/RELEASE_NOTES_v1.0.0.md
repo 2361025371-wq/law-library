@@ -13,7 +13,7 @@
 | Windows 10/11 x64 | `law-library-windows-x64-installer.exe` |
 | macOS 11+ / Linux x64/arm64 | `law-library-1.0.0-macos-linux-portable.tar.gz.part-01` 至 `part-04` |
 
-其他文件是校验值、说明或源码，普通用户不用下载。macOS/Linux 通用便携包要求 Python 3.11+；下载 4 个分卷后用 `law-library-merge-parts.sh` 合并，用法见 `law-library-portable-readme.txt`，分卷校验见 `law-library-portable-SHA256SUMS.txt`。
+其他文件是校验值、合并脚本或源码，普通用户不用下载。macOS/Linux 通用便携包要求 Python 3.11+；下载 4 个分卷后用 `law-library-merge-parts.sh` 合并，用法见包内 `README.txt`，分卷校验见 `law-library-portable-SHA256SUMS.txt`。
 
 ## 使用声明
 
@@ -54,11 +54,11 @@
 
 ## 下载与校验
 
-- 安装包：`法律法规库-Windows-x64-安装包.exe`
+- Windows 安装包：`law-library-windows-x64-installer.exe`
 - 大小：1,609,270,865 字节
 - SHA-256：`6ec85c28bc31033bb7a493a20f44296e1d2ead0c99b9a46387a01eba0f9131d4`
 - 完整安装约 3.4 GiB，建议磁盘至少空余 6 GiB。
-- 已推送至 GitHub main；当前 Release 对外说明版本为 1.0.0，标签仍为 v2.0.3；附件采用英文 ASCII 文件名（GitHub 会去除中文文件名）：`law-library-windows-x64-installer.exe`、`.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`。
+- 已推送至 GitHub main；当前 Release 对外说明版本为 1.0.0，标签仍为 v2.0.3；附件共 9 个：Windows 安装包及 `.sha256`、macOS/Linux 通用包 4 个分卷、分卷校验值、合并脚本、源码包。
 
 ## 声明入口
 
