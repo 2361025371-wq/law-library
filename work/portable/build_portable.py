@@ -4,6 +4,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -58,14 +59,15 @@ def sha(path):
     return h.hexdigest()
 
 
-archives = []
-for platform, readme in (('macos','README.mac.txt'), ('linux','README.linux.txt')):
-    cp(HERE/readme, STAGE/'README.txt')
-    archive = OUT/f'law-library-1.0.0-{platform}-portable.tar.gz'
-    print('packing', archive.name, flush=True)
-    subprocess.run(['tar','-czf',str(archive),'-C',str(STAGE),'.'], check=True)
-    archives.append({'name':archive.name,'size':archive.stat().st_size,'sha256':sha(archive)})
-    print(json.dumps(archives[-1]), flush=True)
+cp(HERE/'README.portable.txt', STAGE/'README.txt')
+archive = OUT/'law-library-1.0.0-macos-linux-portable.tar.gz'
+print('packing', archive.name, flush=True)
+with tarfile.open(archive,'w:gz',compresslevel=1) as tar:
+    for path in sorted(STAGE.rglob('*')):
+        if path.is_file():
+            tar.add(path,arcname=path.relative_to(STAGE).as_posix(),recursive=False)
+archives=[{'name':archive.name,'size':archive.stat().st_size,'sha256':sha(archive)}]
+print(json.dumps(archives[0]), flush=True)
 (OUT/'SHA256SUMS.txt').write_text(''.join(f"{a['sha256']}  {a['name']}\n" for a in archives), encoding='utf-8')
 (OUT/'portable-build.json').write_text(json.dumps({'source':str(SOURCE),'files':count,'archives':archives},indent=2),encoding='utf-8')
 print('DONE',flush=True)
