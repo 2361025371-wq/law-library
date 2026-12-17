@@ -61,13 +61,6 @@
 - 完整安装约 3.4 GiB，建议磁盘至少空余 6 GiB。
 - 已推送至 GitHub main；当前 Release 对外说明版本为 1.0.0，标签仍为 v2.0.3；附件采用英文 ASCII 文件名（GitHub 会去除中文文件名）：`law-library-windows-x64-installer.exe`、`.sha256`、`law-library-install-guide-zh.txt`、`law-library-release-notes-zh.md`、`law-library-acceptance-report.json`、`law-library-source.zip`。
 
-## 已知问题与限制
-
-- 指导案例脱敏存在跨案例同名残留（38 个词条、443 处）及数据库原始字节残留可能（详见 `docs/PERSONAL_INFO_PROTECTION_REPORT.md`），待后续人工复核与可能的全局二次脱敏/重建索引。
-- 数据来源授权、图标素材授权、Microsoft VC++/Unicode 许可文本、非公开敏感反馈渠道待项目所有者确认。
-- 未签署代码签名；旧版本发布已从 GitHub 下架，未实测覆盖升级路径。
-- 安装包不含映射表、原始未脱敏文件或开发者本机数据。
-
 ## 声明入口
 
 `README.md` · `NOTICE.md` · `TERMS_OF_USE.md` · `PRIVACY.md` · `DATA_SOURCES.md` · `SECURITY.md` · `THIRD_PARTY_LICENSES.md` · `COMPLIANCE_REVIEW.md` · 安装后 `legal/` 目录与“关于本工具”。
