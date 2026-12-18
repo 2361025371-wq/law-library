@@ -63,7 +63,7 @@ macOS 包在 macOS 15 验收，未做 Apple Developer ID 签名或公证；旧�
 - 大小：1,609,270,865 字节
 - SHA-256：`6ec85c28bc31033bb7a493a20f44296e1d2ead0c99b9a46387a01eba0f9131d4`
 - 完整安装约 3.4 GiB，建议磁盘至少空余 6 GiB。
-- 已推送至 GitHub main；当前 Release 对外说明版本为 1.0.0，标签仍为 v2.0.3；附件共 3 个：Windows 安装包、`.sha256` 校验值、源码包。
+- 已推送至 GitHub main；当前 Release 对外说明版本为 1.0.0，标签仍为 v2.0.3；附件共 12 个：4 个按系统区分的完整包、4 个 SHA-256 文件、3 份原生验收报告和 1 个历史 Windows 源码包。跨平台源码以各包 `BUILD-INFO.json` 所记录的仓库提交为准。
 
 ## 声明入口
 

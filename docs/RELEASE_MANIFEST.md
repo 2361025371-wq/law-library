@@ -8,7 +8,7 @@
 |---|---:|---|---|
 | `法律法规库-Windows-x64-安装包.exe` | 1,609,270,865 | `6ec85c28bc31033bb7a493a20f44296e1d2ead0c99b9a46387a01eba0f9131d4` | NSIS 安装包（未签名） |
 | `法律法规库-Windows-x64-安装包.exe.sha256` | — | 内容为上述值 | 校验文件 |
-| `法律法规库-源码及构建脚本.zip` | 见发布附件 `SHA256SUMS.txt` | 见发布附件 `SHA256SUMS.txt` | 源码、声明、文档与构建脚本（不含大体积数据） |
+| `law-library-source.zip` | 2,735,906 | `466774ef5d4ad0564a240fe117db408e58a49fb97797aac3fecfde6b15ee7095` | 历史 Windows 源码、声明、文档与构建脚本（跨平台源码见各包 BUILD-INFO.json 对应仓库提交） |
 
 发布附件名（ASCII）：`law-library-windows-x64-installer.exe`、`law-library-windows-x64-installer.exe.sha256`、`law-library-source.zip`。
 
@@ -36,14 +36,14 @@
 | 检查项 | 状态 |
 |---|---|
 | 源码提交并推送到 GitHub main | 已完成（2026-12-16） |
-| 发布 Release（说明版本 1.0.0，标签 v2.0.3）并上传附件 | 已完成（3 个附件：Windows 安装包、`.sha256` 校验值、源码包；macOS/Linux 便携包及其 6 个附件已于 2026-12-17 下架） |
+| 发布 Release（说明版本 1.0.0，标签 v2.0.3）并上传附件 | 已完成（2026-12-18 共 12 个附件：4 个系统完整包、4 个校验文件、3 份原生验收报告、1 个历史 Windows 源码包；见第 6 节） |
 | 代码签名 | 未签名（已在安装包与文档提示 SHA-256） |
 | 2.0.2 历史 Release | 已从 GitHub 下架并删除 tag |
 | 非公开敏感反馈渠道 | 待所有者在 GitHub 启用或公布邮箱 |
 | 图标授权、VC++/Unicode 许可文本 | 待所有者确认/补充 |
 | 跨案例同名残留二次处理 | 未处理，已披露（见核查报告） |
 
-## 5. 发布记录
+## 5. 历史发布记录（2026-12-16 至 17）
 
 1. 已推送 GitHub `main`（最终提交见仓库历史）。
 2. 当前 Release 标签为 `v2.0.3`，发布名称「法律法规库」，正文使用 `docs/RELEASE_NOTES_v1.0.0.md`（对外说明版本 1.0.0）。
