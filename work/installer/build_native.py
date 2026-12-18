@@ -8,6 +8,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import sysconfig
 import tarfile
 import urllib.request
 import zipfile
@@ -81,11 +82,18 @@ def main():
     for name in ('NOTICE.md', 'TERMS_OF_USE.md', 'PRIVACY.md', 'DATA_SOURCES.md', 'SECURITY.md', 'THIRD_PARTY_LICENSES.md'):
         shutil.copy2(REPO/name, bundle/'legal'/name)
     shutil.copytree(REPO/'THIRD_PARTY_LICENSES', bundle/'legal'/'THIRD_PARTY_LICENSES', dirs_exist_ok=True)
-    license_candidates = [Path(sys.base_prefix)/'LICENSE.txt', Path(sys.base_prefix)/'LICENSE',
+    license_candidates = [Path(sysconfig.get_path('stdlib'))/'LICENSE.txt',
+        Path(sys.base_prefix)/'LICENSE.txt', Path(sys.base_prefix)/'LICENSE',
         Path(sys.base_prefix)/'share'/'doc'/'python3.13'/'copyright']
     python_license = next((p for p in license_candidates if p.is_file()), None)
     if python_license is None:
-        raise ValueError('Cannot locate the bundled Python distribution license')
+        # Some hosted CPython distributions omit the installed license file.
+        version = '.'.join(map(str, sys.version_info[:3]))
+        python_license = scratch/'CPYTHON-LICENSE.txt'
+        with urllib.request.urlopen('https://raw.githubusercontent.com/python/cpython/v'+version+'/LICENSE', timeout=60) as response:
+            python_license.write_bytes(response.read())
+        if 'PYTHON SOFTWARE FOUNDATION LICENSE' not in python_license.read_text(encoding='utf-8'):
+            raise ValueError('Invalid license from the matching CPython release')
     shutil.copy2(python_license, bundle/'legal'/'THIRD_PARTY_LICENSES'/'NATIVE_PYTHON_LICENSE.txt')
     (bundle/'legal'/'NATIVE_RUNTIME.txt').write_text(
         'Native platform: '+args.platform+'\nPython: '+sys.version+'\nPyInstaller: 6.20.0\n'
