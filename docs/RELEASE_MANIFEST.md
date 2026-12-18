@@ -1,18 +1,20 @@
-# 1.0.0 发行文件清单与校验（RELEASE_MANIFEST）
+# 发行文件清单与校验（v2.0.3）
 
-日期：2026-12-16 · 状态：**已推送并发布**（对外说明版本 1.0.0；发布标签 v2.0.3）
+首次发布：2026-12-16 · 最近更新：2026-12-18 · 状态：**已推送并发布**（发行标签 v2.0.3；历史说明版本 1.0.0）
 
-## 1. 二进制品
+当前按系统下载区见第 6 节；用户只需下载对应系统的一个完整包。第 1 至 3 节中的 Windows 安装结构、运行库与安装负载信息保留用于追溯。
+
+## 1. Windows 安装包与历史源码
 
 | 文件 | 大小（字节） | SHA-256 | 说明 |
 |---|---:|---|---|
-| `法律法规库-Windows-x64-安装包.exe` | 1,609,270,865 | `6ec85c28bc31033bb7a493a20f44296e1d2ead0c99b9a46387a01eba0f9131d4` | NSIS 安装包（未签名） |
-| `法律法规库-Windows-x64-安装包.exe.sha256` | — | 内容为上述值 | 校验文件 |
+| `law-library-windows-x64-installer.exe` | 1,609,270,865 | `6ec85c28bc31033bb7a493a20f44296e1d2ead0c99b9a46387a01eba0f9131d4` | Windows NSIS 安装包（未签名） |
+| `law-library-windows-x64-installer.exe.sha256` | — | 内容为上述值 | Windows 校验文件 |
 | `law-library-source.zip` | 2,735,906 | `466774ef5d4ad0564a240fe117db408e58a49fb97797aac3fecfde6b15ee7095` | 历史 Windows 源码、声明、文档与构建脚本（跨平台源码见各包 BUILD-INFO.json 对应仓库提交） |
 
 发布附件名（ASCII）：`law-library-windows-x64-installer.exe`、`law-library-windows-x64-installer.exe.sha256`、`law-library-source.zip`。
 
-## 2. 数据清单（安装包内）
+## 2. 数据清单（各平台数据相同；安装负载信息仅对应 Windows）
 
 | 项目 | 值 |
 |---|---|
@@ -23,13 +25,15 @@
 | 指导案例 | 540 件（最高人民法院 279、最高人民检察院 261），全部经脱敏处理 |
 | 安装负载 ZIP | 32,417 个条目（含 `legal/` 22 个文件），未压缩 3,379,002,126 字节，压缩约 1,597,296,371 字节 |
 
-## 3. 安装包含声明与许可
+## 3. Windows 安装包含声明与许可
 
 安装后位于 `legal/`：
 - `README.md`、`NOTICE.md`、`TERMS_OF_USE.md`、`PRIVACY.md`、`DATA_SOURCES.md`、`THIRD_PARTY_LICENSES.md`、`SECURITY.md`、`CHANGELOG.md`
 - `THIRD_PARTY_LICENSES/` 14 个完整许可文本：Python 3.13.12、OpenSSL 3.6.3、SQLite 3.51.1、zlib 1.3.2、bzip2 1.0.8、xz 5.8.3（4 个文本）、libffi 3.4.4、expat 2.7.4、libmpdec 4.0.0、PyInstaller 6.20.0、NSIS 3.04。
 
 根目录另有 `使用说明.txt`、`NOTICE.md`、`config.json`、`law-library.exe`、`law-mcp.exe`、`_internal/`（运行时）。
+
+Linux / Mac 根目录使用 `law-library`、`law-mcp`、`README-zh.txt`、`Start.command`、`Stop.command` 和 `BUILD-INFO.json`；运行时信息见 `legal/NATIVE_RUNTIME.txt`，本机构建使用的 Python 许可见 `legal/THIRD_PARTY_LICENSES/NATIVE_PYTHON_LICENSE.txt`。
 
 ## 4. 发布状态检查
 

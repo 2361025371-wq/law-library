@@ -1,6 +1,6 @@
 # 法律法规库 Release Notes
 
-> 对外发布说明版本：**1.0.0**。Windows 安装包内容、SHA-256 校验值及程序内部版本标识均未修改。
+> 当前发行标签：**v2.0.3**。历史文档中的 **1.0.0** 为对外说明版本，用户按下表选择本机系统即可。
 
 发布日期：2026-12-16（说明版本 1.0.0；发布标签仍为 `v2.0.3`）
 目标平台：Windows x64、Linux x64、macOS ARM64 / Intel x64
@@ -20,6 +20,8 @@
 
 macOS 包在 macOS 15 验收，未做 Apple Developer ID 签名或公证；旧系统尚未验证。Linux 适用于 x86_64、glibc 2.35+（如 Ubuntu 22.04+）。建议预留至少 6 GiB 空间。校验值和验收报告见下方附件，普通用户无需下载源码。
 
+Windows 是双击安装的 `.exe`；Linux / Mac 是解压后使用的 `.tar.gz` 完整便携包。[查看各系统下载、启动和 MCP 接入步骤](https://github.com/Chan-law/law-library/blob/main/docs/下载与使用.md)。
+
 ## 使用声明
 
 本项目为个人独立开发的非官方法律法规检索工具，主要用于法律学习、学术研究及法规查询，不构成正式法律意见。
@@ -32,7 +34,7 @@ macOS 包在 macOS 15 验收，未做 Apple Developer ID 签名或公证；旧�
 
 详细权利说明及免责声明参见项目 README.md 和 NOTICE.md。
 
-## 更新内容
+## Windows 版本的历史更新内容（2026-12-16）
 
 ### 法律声明与文档
 - 重写 `README.md` 与 `NOTICE.md`，新增 `DATA_SOURCES.md`、`TERMS_OF_USE.md`、`PRIVACY.md`、`SECURITY.md`、`THIRD_PARTY_LICENSES.md`、`THIRD_PARTY_LICENSES/`、`COMPLIANCE_REVIEW.md`、`CHANGELOG.md` 及测试/发布文档。
@@ -49,7 +51,7 @@ macOS 包在 macOS 15 验收，未做 Apple Developer ID 签名或公证；旧�
 - 六个只读工具保持兼容；结果新增 `compliance_info`（发布机关、发布/版本日期线索、生效日期、效力状态说明、来源、数据快照日期、是否脱敏）、`data_snapshot_date`、`desensitized`、`legal_notice`；未知字段标注“未知或暂缺”。
 - 新增 `/api/about` 与白名单式 `/api/legal` 声明文档接口。
 
-### 安装程序
+### Windows 安装程序
 - 欢迎/完成页增加非官方、数据时效、脱敏、未签名与 SHA-256 核对提示。
 - 安装包未进行代码签名；请核对下方 SHA-256。
 
@@ -58,6 +60,8 @@ macOS 包在 macOS 15 验收，未做 Apple Developer ID 签名或公证；旧�
 - 原安装目录标识、MCP 配置方式（按实际安装目录生成、相对路径 `data`/`sources`）、原接口路径与工具参数保持兼容。
 
 ## 下载与校验
+
+四个完整包分别有同名 `.sha256` 附件，校验方法见[下载与使用指南](https://github.com/Chan-law/law-library/blob/main/docs/下载与使用.md)。下面的固定校验值仅对应 Windows 安装包；Linux / Mac 使用各自的校验文件。
 
 - Windows 安装包：`law-library-windows-x64-installer.exe`
 - 大小：1,609,270,865 字节

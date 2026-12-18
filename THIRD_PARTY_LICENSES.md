@@ -2,7 +2,9 @@
 
 生效日期：2026-12-16 · 适用版本：法律法规库 2.0.3（Windows x64 安装包）
 
-本文件记录随安装包实际分发及仅在开发/测试阶段使用的第三方组件。运行时代码经检查仅依赖 Python 标准库，`requirements.txt` 无 pip 运行依赖。各许可证全文保存在 `THIRD_PARTY_LICENSES/` 目录，并随安装包放在 `legal/THIRD_PARTY_LICENSES/` 下。
+2026-12-18 跨平台补充：下表为原 Windows 安装包的组件版本记录。Linux / macOS 完整便携包使用在对应系统构建的 CPython / PyInstaller 运行时，不包含 Windows VC++ 运行库或 NSIS 安装程序。各原生包的 Python 版本与平台见 `BUILD-INFO.json`、`legal/NATIVE_RUNTIME.txt`；匹配该构建的 Python 许可见 `legal/THIRD_PARTY_LICENSES/NATIVE_PYTHON_LICENSE.txt`。不同平台的组件版本不应直接套用下表。
+
+本文件记录随安装包实际分发及仅在开发/测试阶段使用的第三方组件。运行时代码经检查仅依赖 Python 标准库，用户无需另装 pip 依赖。各许可证全文保存在 `THIRD_PARTY_LICENSES/` 目录，并随安装包放在 `legal/THIRD_PARTY_LICENSES/` 下。
 
 ## 1. 随安装包分发的组件
 

@@ -1,8 +1,8 @@
 # 法律法规库（离线法规检索 + 本地 MCP）
 
-离线法律法规检索应用，附带本机只读 MCP 服务，可接入支持 stdio 或 Streamable HTTP 的 AI 客户端。
+支持 Windows、Linux 和 macOS 的离线法律法规检索应用，附带本机只读 MCP 服务，可接入支持 stdio 或 Streamable HTTP 的 AI 客户端。
 
-- 当前版本：**1.0.0**（对外发布说明版本；程序内部版本标识未改）
+- 当前发行标签：**v2.0.3**（历史文档另使用“对外说明版本 1.0.0”；下载时以发行标签和系统类型为准）
 - 已公开版本与校验值：以本仓库 **Releases** 页面为准
 - 数据快照：32,383 份入库来源文件、32,343 个文本版本、1,412,062 个正文单元；数据清单记录日期为 **2026-12-13**
 - 540 件指导案例已经脱敏处理；映射对照表不随仓库或安装包分发
@@ -19,9 +19,11 @@
 | macOS，苹果芯片（M1 / M2 / M3 / M4 等） | [下载 Mac 苹果芯片完整包](https://github.com/Chan-law/law-library/releases/download/v2.0.3/law-library-macos-arm64.tar.gz) | 解压后双击 `Start.command` |
 | macOS，Intel 芯片 | [下载 Mac Intel 完整包](https://github.com/Chan-law/law-library/releases/download/v2.0.3/law-library-macos-x64.tar.gz) | 解压后双击 `Start.command` |
 
-[全部发行附件与 SHA-256 校验](https://github.com/Chan-law/law-library/releases/tag/v2.0.3) · [跨平台构建说明](docs/CROSS_PLATFORM.md)
+[全部发行附件与 SHA-256 校验](https://github.com/Chan-law/law-library/releases/tag/v2.0.3) · [下载与使用指南](docs/下载与使用.md) · [跨平台构建说明](docs/CROSS_PLATFORM.md)
 
 无需下载其他系统的包；`Source code` 和 `law-library-source.zip` 供开发者使用，普通用户无需下载。
+
+Windows 提供 `.exe` 安装包；Linux 和 macOS 提供 `.tar.gz` 完整便携包，解压后使用。Mac 分为苹果芯片和 Intel 两种，请按本机芯片选择。
 
 macOS 原生包在 macOS 15 验收，未做 Apple Developer ID 签名或公证；较旧系统尚未验证。每个新包均附 `.sha256` 校验文件与对应平台的验收报告。Windows 安装与使用方法见下文；Linux / Mac 方法见[跨平台使用说明](docs/CROSS_PLATFORM.md)。
 
@@ -123,6 +125,8 @@ Windows、Linux 和 macOS 都会在启动时生成 `mcp-config.json`，直接复
 | `SECURITY.md` | 安全漏洞及敏感信息反馈机制 |
 | `THIRD_PARTY_LICENSES.md` + `THIRD_PARTY_LICENSES/` | 随包第三方组件、许可证及完整许可文本 |
 | `CHANGELOG.md` | 版本变更记录 |
+| `docs/下载与使用.md` | 系统选择、校验、启动、MCP 接入和停止方法 |
+| `docs/CROSS_PLATFORM.md` | Linux / macOS 兼容范围、构建与验收 |
 | `COMPLIANCE_REVIEW.md` | 法律合规审查与整改报告 |
 | `docs/PERSONAL_INFO_PROTECTION_REPORT.md` | 指导案例脱敏核查报告（不包含映射表） |
 | `docs/TEST_REPORT.md` | 功能回归与发布验收测试报告 |
@@ -150,4 +154,4 @@ Windows 构建参见 `work/installer/构建说明.md`（需要 Windows x64、Pyt
 
 ## 八、版本与更新记录
 
-见 `CHANGELOG.md`。本版本（1.0.0，对外说明版本）重点为法律声明、数据来源记录、个人信息保护核查、MCP 返回信息、界面与安装程序提示的规范化整改；核心检索功能与数据内容未作与整改无关的变更。
+见 `CHANGELOG.md`。2026-12-18 新增 Linux、苹果芯片 Mac、Intel Mac 三个原生完整包，并提供按系统独立下载入口；各平台沿用同一份公开脱敏数据。此前的法律声明、数据来源记录、个人信息保护核查与界面提示调整见历史记录。
