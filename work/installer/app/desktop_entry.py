@@ -1,4 +1,4 @@
-"""Frozen Windows launcher, installer helper and MCP entry point."""
+"""Frozen desktop launcher, installer helper and MCP entry point."""
 import json
 import os
 from pathlib import Path
@@ -70,7 +70,7 @@ def main():
         from mcp_http import serve
         from storage import CONFIG
         serve(require_auth=CONFIG['host'] not in ('127.0.0.1', 'localhost') or bool(CONFIG['api_tokens']))
-    elif Path(sys.executable).name.lower() == 'law-mcp.exe':
+    elif Path(sys.executable).name.lower() in ('law-mcp.exe', 'law-mcp'):
         from settings import cli
         options = cli()
         if options.transport == 'streamable-http':
@@ -98,7 +98,7 @@ if __name__ == '__main__':
         if sys.stderr is not None:
             import traceback
             traceback.print_exc()
-        if Path(sys.executable).name.lower() != 'law-mcp.exe':
+        if sys.platform == 'win32' and Path(sys.executable).name.lower() != 'law-mcp.exe':
             import ctypes
             ctypes.windll.user32.MessageBoxW(0, str(error), '法律法规库', 0x10)
         sys.exit(1)

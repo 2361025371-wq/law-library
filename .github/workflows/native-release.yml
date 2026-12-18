@@ -1,0 +1,75 @@
+name: Build Linux and macOS downloads
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-release-v2.0.3
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and test ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-22.04
+            platform: linux-x64
+          - runner: macos-15
+            platform: macos-arm64
+          - runner: macos-15-intel
+            platform: macos-x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install build tools
+        shell: bash
+        run: |
+          python -m pip install 'pyinstaller==6.20.0'
+          if [[ "$RUNNER_OS" == "macOS" ]]; then
+            brew install sevenzip
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y p7zip-full
+          fi
+      - name: Unit tests
+        run: python -m unittest discover -s work/installer/app/tests -p 'test_*.py'
+      - name: Build, verify published dataset, and test native bundle
+        run: python work/installer/build_native.py --platform ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: law-library-${{ matrix.platform }}
+          path: native-output/*
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+  publish:
+    name: Publish independently downloadable packages
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: law-library-*
+          path: packages
+          merge-multiple: true
+      - name: Verify checksums and upload to existing Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          cd packages
+          for file in *.sha256; do sha256sum --check "$file"; done
+          gh release upload v2.0.3 ./*

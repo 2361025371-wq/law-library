@@ -171,7 +171,7 @@ class Handler(BaseHTTPRequestHandler):
         def run():
             try:
                 with (DATA/'build.log').open('w',encoding='utf-8') as log:
-                    command=[str(BASE/'law-mcp.exe'),'--reindex'] if getattr(sys,'frozen',False) else [sys.executable,'-X','utf8',str(BASE/'ingest.py')]
+                    command=[str(BASE/('law-mcp.exe' if sys.platform=='win32' else 'law-mcp')),'--reindex'] if getattr(sys,'frozen',False) else [sys.executable,'-X','utf8',str(BASE/'ingest.py')]
                     subprocess.run(command,stdout=log,stderr=log,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),check=True)
             except Exception as exc:atomic_json(DATA/'progress.json',{'running':False,'error':'更新失败，请查看 data/build.log：'+str(exc)})
             finally: IMPORT_LOCK.release()

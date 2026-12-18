@@ -15,12 +15,13 @@ def install_relative(value,root):
 
 def local_runtime(root):
     # A packaged desktop app must not launch its GUI process as Python.
-    executable=root/'law-mcp.exe'
-    if executable.is_file():return str(executable),['--transport','stdio']
+    for name in ('law-mcp.exe','law-mcp'):
+        executable=root/name
+        if executable.is_file():return str(executable),['--transport','stdio']
     candidates=[root/'python'/'python.exe',root/'python'/'bin'/'python3',root/'.venv'/'Scripts'/'python.exe',root/'.venv'/'bin'/'python']
     interpreter=next((str(path) for path in candidates if path.is_file()),None)
     if interpreter is None:
-        if getattr(sys,'frozen',False):raise ValueError('APP安装包需要包含 law-mcp.exe 或 python 运行时')
+        if getattr(sys,'frozen',False):raise ValueError('安装包需要包含 law-mcp 可执行程序或 Python 运行时')
         interpreter=str(Path(sys.executable).with_name('python.exe')) if Path(sys.executable).name.lower()=='pythonw.exe' else sys.executable
     return interpreter,['-X','utf8',str(root/'mcp_server.py'),'--transport','stdio']
 

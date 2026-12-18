@@ -28,7 +28,7 @@ class InstalledMCPTests(unittest.TestCase):
             (root/'app/mcp_server.py').touch()
             server=client_config.local_config(root/'data',root/'sources',install_dir=root)['mcpServers']['national-laws-local']
             self.assertEqual(server['command'],'python3')
-            self.assertEqual(server['args'][:5],['-X','utf8',str(root/'app/mcp_server.py'),'--transport','stdio'])
+            self.assertEqual(server['args'][:5],['-X','utf8',str((root/'app/mcp_server.py').resolve()),'--transport','stdio'])
             self.assertEqual(server['args'][-4:],['--data-dir',str((root/'data').resolve()),'--source-root',str((root/'sources').resolve())])
 
     def test_bundled_python_precedes_web_interpreter(self):
@@ -37,6 +37,14 @@ class InstalledMCPTests(unittest.TestCase):
             command,args=client_config.local_runtime(root)
             self.assertEqual(command,str(root/'python/python.exe'))
             self.assertEqual(args[2],str(root/'mcp_server.py'))
+
+    def test_native_backend_needs_no_python_on_path(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)/'法律库 native';root.mkdir();(root/'law-mcp').touch()
+            with patch.object(sys,'frozen',True,create=True),patch.dict(os.environ,{},clear=True):
+                server=client_config.local_config(root/'data',root/'sources',install_dir=root)['mcpServers']['national-laws-local']
+            self.assertEqual(Path(server['command']),(root/'law-mcp').resolve())
+            self.assertEqual(server['args'],['--transport','stdio','--data-dir','data','--source-root','sources'])
 
     def test_external_data_path_is_preserved(self):
         with tempfile.TemporaryDirectory() as temp:

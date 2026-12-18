@@ -1,12 +1,27 @@
 # 法律法规库（离线法规检索 + 本地 MCP）
 
-Windows 10/11 x64 离线法律法规检索桌面应用，附带本机只读 MCP 服务，可接入支持 stdio 或 Streamable HTTP 的 AI 客户端。
+离线法律法规检索应用，附带本机只读 MCP 服务，可接入支持 stdio 或 Streamable HTTP 的 AI 客户端。
 
 - 当前版本：**1.0.0**（对外发布说明版本；程序内部版本标识未改）
 - 已公开版本与校验值：以本仓库 **Releases** 页面为准
 - 数据快照：32,383 份入库来源文件、32,343 个文本版本、1,412,062 个正文单元；数据清单记录日期为 **2026-12-13**
 - 540 件指导案例已经脱敏处理；映射对照表不随仓库或安装包分发
 - 项目地址：https://github.com/Chan-law/law-library
+
+## 按系统下载
+
+**只下载你使用的系统对应的一个完整包。每个包独立包含程序、Python 运行时、法律数据库和来源文件。**
+
+| 你的电脑 | 独立下载 | 使用方法 |
+|---|---|---|
+| Windows 10 / 11，64 位 | [下载 Windows 安装包](https://github.com/Chan-law/law-library/releases/download/v2.0.3/law-library-windows-x64-installer.exe) | 双击安装 |
+| Linux，Intel / AMD 64 位（glibc 2.35+） | 原生版本构建中 | 完成后提供单文件压缩包 |
+| macOS，苹果芯片（M1 / M2 / M3 / M4 等） | 原生版本构建中 | 完成后提供单文件压缩包 |
+| macOS，Intel 芯片 | 原生版本构建中 | 完成后提供单文件压缩包 |
+
+[全部发行附件与 SHA-256 校验](https://github.com/Chan-law/law-library/releases/tag/v2.0.3) · [跨平台构建说明](docs/CROSS_PLATFORM.md)
+
+无需下载其他系统的包；`Source code` 和 `law-library-source.zip` 供开发者使用，普通用户无需下载。
 
 > **非官方声明**：本项目为个人独立开发的开源仓库与免费软件，**不是**任何国家机关、司法机关、监管机构或法律服务机构的产品，也不代表取得上述机构的授权、认可、认证或背书。
 

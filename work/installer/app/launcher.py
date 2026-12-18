@@ -31,7 +31,8 @@ def choose_port():
     for port in dict.fromkeys([preferred, *range(8877, 8908)]):
         try:
             with socket.socket() as probe:
-                probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+                if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+                    probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
                 probe.bind(('127.0.0.1', port))
         except OSError:
             continue
@@ -53,7 +54,8 @@ def launch(open_browser=True):
         raise ValueError('数据库缺失，请重新安装完整安装包。')
     choose_port()
     if not health():
-        command = [str(BASE / 'law-mcp.exe'), '--serve', '--port', str(CONFIG['port'])] if getattr(sys, 'frozen', False) else [sys.executable, '-X', 'utf8', str(BASE / 'app.py'), '--port', str(CONFIG['port'])]
+        backend = BASE / ('law-mcp.exe' if sys.platform == 'win32' else 'law-mcp')
+        command = [str(backend), '--serve', '--port', str(CONFIG['port'])] if getattr(sys, 'frozen', False) else [sys.executable, '-X', 'utf8', str(BASE / 'app.py'), '--port', str(CONFIG['port'])]
         with (RUNTIME / 'server.log').open('a', encoding='utf-8') as log:
             process = subprocess.Popen(command, cwd=BASE, stdin=subprocess.DEVNULL, stdout=log, stderr=log, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         (RUNTIME / 'server.pid').write_text(str(process.pid), encoding='ascii')
