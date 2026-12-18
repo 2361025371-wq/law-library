@@ -69,7 +69,13 @@ def main():
                   for table in ('sources', 'versions', 'units')}
         assert counts == {'sources': 32383, 'versions': 32343, 'units': 1412062}, counts
         assert connection.execute('PRAGMA quick_check').fetchone()[0] == 'ok'
-    assert len([p for p in (bundle/'sources').rglob('*') if p.is_file()]) == 32383
+        for relative, checksum in connection.execute('SELECT source_rel,sha256 FROM sources'):
+            path = (bundle/'sources'/relative.replace('\\', '/')).resolve()
+            if not path.is_relative_to((bundle/'sources').resolve()):
+                raise ValueError('Source path is outside the bundle')
+            if not path.is_file() or digest(path) != checksum:
+                raise ValueError('Missing or changed indexed source: '+relative)
+    print('All 32,383 indexed source files match their SHA-256; supplementary notices are retained', flush=True)
     shutil.copy2(ROOT/'app'/'config.json', bundle/'config.json')
     shutil.copytree(ROOT/'app'/'web', bundle/'web', dirs_exist_ok=True)
     for name in ('NOTICE.md', 'TERMS_OF_USE.md', 'PRIVACY.md', 'DATA_SOURCES.md', 'SECURITY.md', 'THIRD_PARTY_LICENSES.md'):
