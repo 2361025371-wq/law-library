@@ -49,3 +49,23 @@
 2. 当前 Release 标签为 `v2.0.3`，发布名称「法律法规库」，正文使用 `docs/RELEASE_NOTES_v1.0.0.md`（对外说明版本 1.0.0）。
 3. 已上传 3 个 ASCII 附件：`law-library-windows-x64-installer.exe`、`.exe.sha256`、`law-library-source.zip`。原随附的 macOS/Linux 便携包 4 个分卷、`law-library-portable-SHA256SUMS.txt`、`law-library-merge-parts.sh` 已于 2026-12-17 下架。
 4. 已核对 Release 页面 SHA-256 与本文档一致，并更新 README 说明。
+
+
+## 6. 2026-12-18 按系统独立下载
+
+**每个包均独立包含程序、Python 运行时、数据库和来源文件。只下载自己系统的一个包即可，无需下载另外的系统或拼接分卷。**
+
+| 你的电脑 | 只下载对应的一个完整包 | 使用方法 |
+|---|---|---|
+| Windows 10 / 11，64 位 | [下载（1.61 GB）](https://github.com/Chan-law/law-library/releases/download/v2.0.3/law-library-windows-x64-installer.exe) | 双击安装 |
+| Linux x64，glibc 2.35+ | [下载（1.57 GB）](https://github.com/Chan-law/law-library/releases/download/v2.0.3/law-library-linux-x64.tar.gz) | 解压后运行 `./law-library` |
+| macOS，苹果芯片 | [下载（1.56 GB）](https://github.com/Chan-law/law-library/releases/download/v2.0.3/law-library-macos-arm64.tar.gz) | 解压后双击 `Start.command` |
+| macOS，Intel 芯片 | [下载（1.56 GB）](https://github.com/Chan-law/law-library/releases/download/v2.0.3/law-library-macos-x64.tar.gz) | 解压后双击 `Start.command` |
+
+三个新增包均已在对应系统完成 75 项单元测试及原生程序验收。来源为上文所列 Windows 发行包，数据库 SHA-256 相同；来源文件逐份校验。本次每个平台为一个完整压缩包，无需拼接旧分卷。
+
+| 新增包 | 大小（字节） | SHA-256 |
+|---|---:|---|
+| `law-library-linux-x64.tar.gz` | 1,572,344,049 | `0f56ad0a01bdfd59df4d1c2012012d233e36ca5844d51040ccd08ae4bb0f0c34` |
+| `law-library-macos-arm64.tar.gz` | 1,557,187,729 | `e6362b338c6e8e568f3a863b72f7f1a5db6ec2cfc413e8790739368779b08f3a` |
+| `law-library-macos-x64.tar.gz` | 1,557,408,878 | `6fc75fce0c2df81aa822862c20e37a36464d0a96d3705237ccb463373d1adf4a` |

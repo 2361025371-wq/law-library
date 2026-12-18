@@ -15,13 +15,15 @@
 | 你的电脑 | 独立下载 | 使用方法 |
 |---|---|---|
 | Windows 10 / 11，64 位 | [下载 Windows 安装包](https://github.com/Chan-law/law-library/releases/download/v2.0.3/law-library-windows-x64-installer.exe) | 双击安装 |
-| Linux，Intel / AMD 64 位（glibc 2.35+） | 原生版本构建中 | 完成后提供单文件压缩包 |
-| macOS，苹果芯片（M1 / M2 / M3 / M4 等） | 原生版本构建中 | 完成后提供单文件压缩包 |
-| macOS，Intel 芯片 | 原生版本构建中 | 完成后提供单文件压缩包 |
+| Linux，Intel / AMD 64 位（glibc 2.35+） | [下载 Linux 完整包](https://github.com/Chan-law/law-library/releases/download/v2.0.3/law-library-linux-x64.tar.gz) | 解压后运行 `./law-library` |
+| macOS，苹果芯片（M1 / M2 / M3 / M4 等） | [下载 Mac 苹果芯片完整包](https://github.com/Chan-law/law-library/releases/download/v2.0.3/law-library-macos-arm64.tar.gz) | 解压后双击 `Start.command` |
+| macOS，Intel 芯片 | [下载 Mac Intel 完整包](https://github.com/Chan-law/law-library/releases/download/v2.0.3/law-library-macos-x64.tar.gz) | 解压后双击 `Start.command` |
 
 [全部发行附件与 SHA-256 校验](https://github.com/Chan-law/law-library/releases/tag/v2.0.3) · [跨平台构建说明](docs/CROSS_PLATFORM.md)
 
 无需下载其他系统的包；`Source code` 和 `law-library-source.zip` 供开发者使用，普通用户无需下载。
+
+macOS 原生包在 macOS 15 验收，未做 Apple Developer ID 签名或公证；较旧系统尚未验证。每个新包均附 `.sha256` 校验文件与对应平台的验收报告。Windows 安装与使用方法见下文；Linux / Mac 方法见[跨平台使用说明](docs/CROSS_PLATFORM.md)。
 
 > **非官方声明**：本项目为个人独立开发的开源仓库与免费软件，**不是**任何国家机关、司法机关、监管机构或法律服务机构的产品，也不代表取得上述机构的授权、认可、认证或背书。
 
@@ -32,7 +34,7 @@
 - MCP 只读工具：`search_laws`、`get_law`、`get_article`、`list_versions`、`compare_versions`、`get_catalog`
 - 界面合规提示：首页底部非官方与时效提示、“关于本工具”入口、指导案例“已脱敏”标识、MCP 接入页第三方 AI 风险提示
 
-## 二、安装与使用
+## 二、Windows 安装与使用
 
 1. 在 Releases 下载安装包，双击安装并选择目录（完整安装约 3.4 GiB，建议目标磁盘至少空余 6 GiB）。
 2. 安装包**未进行代码签名**，Windows 可能提示“未知发布者”；请先核对 Release 页面公布的 SHA-256 校验值。
@@ -44,6 +46,8 @@
 完整操作说明见 `work/installer/使用说明.txt`；安装后同类说明与法律文件位于安装目录 `legal/`。
 
 ## 三、MCP 配置与返回信息
+
+Windows、Linux 和 macOS 都会在启动时生成 `mcp-config.json`，直接复制本机生成的配置即可。Linux / macOS 使用包内的 `law-mcp`；下方是 Windows 配置示例。
 
 安装或启动时按**实际安装目录**生成 `mcp-config.json`，不含任何开发机路径，数据与来源参数为相对路径：
 
@@ -58,7 +62,7 @@
 }
 ```
 
-- 无须安装 Python、Node 或 pip 依赖。
+- 每个系统的完整包均无须另装 Python、Node 或 pip 依赖。
 - MCP 接口打开的数据库连接为 SQLite 只读连接（`mode=ro`、`query_only=ON`），不提供写入、删除或执行任意 SQL 的工具；来源文件下载有目录边界与 SHA-256 校验。
 - 查询结果中的 `compliance_info` 字段尽可能提供：发布机关（`issuing_authority`）、发布/版本日期（`publication_date`，附文件名线索说明）、生效日期（`effective_date`）、效力状态（`status` 及说明）、来源文件（`source_rel`）、数据快照日期（`data_snapshot_date`）、是否经脱敏处理（`desensitized`）。无法确认的字段标注为“未知或暂缺”，不虚构。
 - **第三方 AI 客户端提示**：MCP 服务本身仅在本机运行，但接入第三方 AI 客户端后，查询内容、检索结果和上下文可能按该客户端的机制传输至第三方服务。AI 生成内容可能错误、遗漏或虚构引用，仅供参考，请独立核验，避免输入个人敏感信息、商业秘密及其他依法应当保密的信息。
@@ -142,7 +146,7 @@ THIRD_PARTY_LICENSES/          随包第三方许可全文
 
 ## 七、构建与测试
 
-构建参见 `work/installer/构建说明.md`（需要 Windows x64、Python 3.11+、PyInstaller 与 NSIS 3）。测试结果见 `docs/TEST_REPORT.md`；未实际执行的测试均在报告中标注，不虚构通过结果。
+Windows 构建参见 `work/installer/构建说明.md`（需要 Windows x64、Python 3.11+、PyInstaller 与 NSIS 3）；Linux / macOS 原生构建及验收参见 [跨平台说明](docs/CROSS_PLATFORM.md)。三个新增平台各通过 75 项单元测试及原生程序验收，报告随 Release 附件发布。历史 Windows 测试结果见 `docs/TEST_REPORT.md`。
 
 ## 八、版本与更新记录
 
